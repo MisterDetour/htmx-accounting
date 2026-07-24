@@ -1,0 +1,464 @@
+/*
+Theme Name: htmx Accounting
+Author: Me
+Version: 1.0
+Description: A accounting app built with htmx
+*/
+
+:root {
+	--bg: #171115;
+	--bg-elevated: rgba(36, 29, 34, 0.92);
+	--bg-panel: rgba(44, 36, 42, 0.9);
+	--line: rgba(223, 187, 87, 0.16);
+	--line-strong: rgba(223, 187, 87, 0.26);
+	--text: #f5efe2;
+	--muted: #c5b8a2;
+	--gold: #f4c65d;
+	--gold-soft: rgba(244, 198, 93, 0.14);
+	--green: #93d39a;
+	--red: #ff8e85;
+	--blue: #8cb8ff;
+	--radius-lg: 26px;
+	--radius-md: 18px;
+	--shadow: 0 28px 80px rgba(0, 0, 0, 0.38);
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	background:
+		radial-gradient(
+			circle at top left,
+			rgba(244, 198, 93, 0.14),
+			transparent 28%
+		),
+		radial-gradient(
+			circle at top right,
+			rgba(140, 184, 255, 0.12),
+			transparent 20%
+		),
+		linear-gradient(180deg, #231a20 0%, #140f13 55%, #0f0b0d 100%);
+	color: var(--text);
+	font-family: "Space Grotesk", "Noto Sans", sans-serif;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+.shell {
+	min-height: 100vh;
+	padding: 28px;
+}
+
+.appFrame {
+	max-width: 1440px;
+	margin: 0 auto;
+}
+
+.topBar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	margin-bottom: 24px;
+}
+
+.primaryButton,
+.secondaryButton,
+.ghostButton,
+.inlineEditButton,
+.inlineDeleteButton {
+	border: 1px solid transparent;
+	border-radius: 999px;
+	cursor: pointer;
+	font: inherit;
+	transition:
+		transform 140ms ease,
+		border-color 140ms ease,
+		background-color 140ms ease,
+		color 140ms ease;
+}
+
+.primaryButton:hover,
+.secondaryButton:hover,
+.ghostButton:hover,
+.inlineEditButton:hover,
+.inlineDeleteButton:hover {
+	transform: translateY(-1px);
+}
+
+.primaryButton {
+	background: linear-gradient(135deg, #ffd676 0%, #f2b841 100%);
+	color: #2a1d10;
+	padding: 12px 18px;
+	font-weight: 700;
+	box-shadow: 0 14px 30px rgba(242, 184, 65, 0.2);
+}
+
+.secondaryButton,
+.ghostButton {
+	background: rgba(255, 255, 255, 0.02);
+	color: var(--text);
+	border-color: var(--line);
+	padding: 12px 18px;
+}
+
+.ghostButton {
+	padding: 8px 14px;
+}
+
+.metrics {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 14px;
+	margin-bottom: 24px;
+}
+
+.metricCard {
+	padding: 20px 22px;
+	border-radius: var(--radius-md);
+	border: 1px solid var(--line);
+	background: linear-gradient(
+		180deg,
+		rgba(40, 33, 38, 0.96),
+		rgba(26, 20, 24, 0.96)
+	);
+	box-shadow: var(--shadow);
+}
+
+.metricCard p {
+	margin: 0 0 8px;
+	color: var(--muted);
+	font-size: 0.8rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.metricCard strong {
+	font-size: clamp(1.3rem, 1.9vw, 2rem);
+}
+
+.metricIncome {
+	border-color: rgba(147, 211, 154, 0.24);
+}
+
+.metricExpense {
+	border-color: rgba(255, 142, 133, 0.24);
+}
+
+.metricProfit {
+	border-color: rgba(244, 198, 93, 0.3);
+}
+
+.metricTax {
+	border-color: rgba(140, 184, 255, 0.28);
+}
+
+.contentGrid {
+	display: grid;
+	grid-template-columns: minmax(0, 2.4fr) minmax(320px, 0.95fr);
+	gap: 22px;
+}
+
+.tableSection,
+.formCard,
+.summaryCard,
+.loggedOutCard {
+	border-radius: var(--radius-lg);
+	border: 1px solid var(--line);
+	background: linear-gradient(
+		180deg,
+		var(--bg-elevated) 0%,
+		rgba(19, 14, 17, 0.96) 100%
+	);
+	box-shadow: var(--shadow);
+}
+
+.tableSection {
+	padding: 24px;
+}
+
+.sectionHeader,
+.cardHeader {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 16px;
+}
+
+.sectionHeader {
+	margin-bottom: 18px;
+}
+
+.eyebrow {
+	margin: 0 0 6px;
+	color: var(--gold);
+	font-size: 0.78rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.pageTitle,
+.loggedOutTitle,
+.cardHeader h2 {
+	margin: 0;
+	font-size: clamp(1.45rem, 1.5vw, 2.1rem);
+	line-height: 1.05;
+}
+
+.sectionActions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.transactionCount {
+	padding: 10px 14px;
+	border-radius: 999px;
+	border: 1px solid var(--line);
+	background: rgba(255, 255, 255, 0.03);
+	color: var(--muted);
+	font-size: 0.9rem;
+}
+
+.yearFilter {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 10px 8px 14px;
+	border-radius: 999px;
+	border: 1px solid var(--line);
+	background: rgba(255, 255, 255, 0.03);
+}
+
+.yearFilter span {
+	color: var(--muted);
+	font-size: 0.9rem;
+}
+
+.yearFilter select,
+.form input,
+.form select {
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	background: rgba(255, 255, 255, 0.04);
+	color: var(--text);
+	font: inherit;
+}
+
+.yearFilter select {
+	padding: 8px 10px;
+}
+
+.tableWrap {
+	overflow: auto;
+	border-radius: 20px;
+	border: 1px solid var(--line);
+}
+
+.table {
+	width: 100%;
+	border-collapse: collapse;
+	min-width: 920px;
+}
+
+.table th,
+.table td {
+	padding: 13px 14px;
+	border-bottom: 1px solid rgba(223, 187, 87, 0.1);
+	text-align: left;
+	font-size: 0.92rem;
+}
+
+.table th {
+	position: sticky;
+	top: 0;
+	background: rgba(35, 28, 33, 0.98);
+	color: var(--muted);
+	font-size: 0.78rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.table tbody tr:hover {
+	background: rgba(244, 198, 93, 0.05);
+}
+
+.entityCell,
+.categoryCell {
+	color: var(--gold);
+}
+
+.typeTag {
+	display: inline-flex;
+	padding: 6px 10px;
+	border-radius: 999px;
+	font-size: 0.78rem;
+	text-transform: capitalize;
+	border: 1px solid transparent;
+}
+
+.typeIncome {
+	color: var(--green);
+	background: rgba(147, 211, 154, 0.12);
+	border-color: rgba(147, 211, 154, 0.22);
+}
+
+.typeExpense {
+	color: var(--red);
+	background: rgba(255, 142, 133, 0.12);
+	border-color: rgba(255, 142, 133, 0.22);
+}
+
+.typeTax {
+	color: var(--blue);
+	background: rgba(140, 184, 255, 0.12);
+	border-color: rgba(140, 184, 255, 0.24);
+}
+
+.rowActions {
+	display: flex;
+	gap: 10px;
+}
+
+.inlineEditButton,
+.inlineDeleteButton {
+	background: transparent;
+	padding: 0;
+	font-size: 0.86rem;
+}
+
+.inlineEditButton {
+	color: #8cb8ff;
+}
+
+.inlineDeleteButton {
+	color: #ff8e85;
+}
+
+.sidebar {
+	display: grid;
+	gap: 22px;
+}
+
+.formCard,
+.summaryCard {
+	padding: 22px;
+}
+
+.form {
+	display: grid;
+	gap: 14px;
+	margin-top: 20px;
+}
+
+.form label {
+	display: grid;
+	gap: 8px;
+}
+
+.form span {
+	color: var(--muted);
+	font-size: 0.88rem;
+}
+
+.form input,
+.form select {
+	width: 100%;
+	padding: 12px 14px;
+}
+
+.formActions {
+	display: flex;
+	gap: 12px;
+	flex-wrap: wrap;
+	margin-top: 6px;
+}
+
+.collapsedCopy,
+.loggedOutCopy {
+	color: var(--muted);
+	line-height: 1.6;
+}
+
+.summaryCard {
+	background: linear-gradient(
+		180deg,
+		rgba(34, 28, 33, 0.98),
+		rgba(18, 14, 17, 0.98)
+	);
+}
+
+.listBlock {
+	margin-top: 24px;
+}
+
+.listBlock h3 {
+	margin: 0 0 10px;
+	color: var(--text);
+	font-size: 0.95rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.listBlock ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 10px;
+}
+
+.listBlock li {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 12px 14px;
+	border-radius: 16px;
+	background: var(--bg-panel);
+	border: 1px solid rgba(223, 187, 87, 0.1);
+}
+
+.loggedOutCard {
+	max-width: 640px;
+	margin: 12vh auto 0;
+	padding: 32px;
+}
+
+@media (max-width: 1180px) {
+	.metrics,
+	.contentGrid {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.contentGrid {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 780px) {
+	.shell {
+		padding: 18px;
+	}
+
+	.topBar,
+	.sectionHeader,
+	.cardHeader,
+	.formActions {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.metrics {
+		grid-template-columns: 1fr;
+	}
+
+	.tableSection,
+	.formCard,
+	.summaryCard,
+	.loggedOutCard {
+		padding: 18px;
+	}
+}

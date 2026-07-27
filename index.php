@@ -124,7 +124,7 @@ $results = $wpdb->get_results(
 										<td>
 											<div class="rowActions">
 												<button class="inlineEditButton">Edit</button>
-												<button class="inlineDeleteButton">Delete</button>
+												<button class="inlineDeleteButton" type="button" hx-delete="/wp-json/htmxa/v1/transactions/<?php echo esc_attr( $row->id ); ?>/" hx-confirm="Delete this transaction?" hx-target="#result-display" hx-swap="innerHTML">Delete</button>
 											</div>
 										</td>
 									</tr>

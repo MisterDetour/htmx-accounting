@@ -28,6 +28,12 @@ add_action('rest_api_init', function () {
 		'callback'            => 'my_htmx_transaction_form_callback',
 		'permission_callback' => '__return_true',
 	]);
+
+	register_rest_route('htmxa/v1', '/transactions/(?P<id>\d+)/', [
+		'methods'             => 'DELETE',
+		'callback'            => 'my_htmx_delete_transaction_callback',
+		'permission_callback' => '__return_true',
+	]);
 });
 
 add_filter('rest_pre_serve_request', function ($served, $result, $request, $server) {
@@ -63,7 +69,7 @@ function my_htmx_render_transaction_rows( $results, $year ) {
 				<td>
 					<div class="rowActions">
 						<button class="inlineEditButton">Edit</button>
-						<button class="inlineDeleteButton">Delete</button>
+						<button class="inlineDeleteButton" type="button" hx-delete="/wp-json/htmxa/v1/transactions/<?php echo esc_attr( $row->id ); ?>/" hx-confirm="Delete this transaction?" hx-target="#result-display" hx-swap="innerHTML">Delete</button>
 					</div>
 				</td>
 			</tr>
@@ -205,6 +211,36 @@ function my_htmx_create_transaction_callback( WP_REST_Request $request ) {
 	}
 
 	$response = new WP_REST_Response( '<p>Transaction saved.</p>', 201 );
+	$response->header( 'HX-Trigger', 'refresh-transactions' );
+
+	return $response;
+}
+
+function my_htmx_delete_transaction_callback( WP_REST_Request $request ) {
+	global $wpdb;
+
+	$table_name = $wpdb->prefix . 'htmxa_transactions';
+	$transaction_id = absint( $request->get_param( 'id' ) );
+
+	if ( $transaction_id < 1 ) {
+		return new WP_REST_Response( '<p>Invalid transaction ID.</p>', 400 );
+	}
+
+	$deleted = $wpdb->delete(
+		$table_name,
+		array( 'id' => $transaction_id ),
+		array( '%d' )
+	);
+
+	if ( false === $deleted ) {
+		return new WP_REST_Response( '<p>Database error while deleting transaction.</p>', 500 );
+	}
+
+	if ( 0 === $deleted ) {
+		return new WP_REST_Response( '<p>Transaction not found.</p>', 404 );
+	}
+
+	$response = new WP_REST_Response( '<p>Transaction deleted.</p>', 200 );
 	$response->header( 'HX-Trigger', 'refresh-transactions' );
 
 	return $response;

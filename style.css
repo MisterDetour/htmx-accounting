@@ -155,11 +155,11 @@ body {
 	border-color: rgba(140, 184, 255, 0.28);
 }
 
-.contentGrid {
+/* .contentGrid {
 	display: grid;
 	grid-template-columns: minmax(0, 2.4fr) minmax(320px, 0.95fr);
 	gap: 22px;
-}
+} */
 
 .tableSection,
 .formCard,

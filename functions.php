@@ -11,7 +11,7 @@ function basic_load_scripts() {
 add_action( 'wp_enqueue_scripts', 'basic_load_scripts' );
 
 add_action('rest_api_init', function () {
-	register_rest_route('myplugin/v1', '/transactions/', [
+	register_rest_route('htmxa/v1', '/transactions/', [
 		'methods'             => 'GET',
 		'callback'            => 'my_htmx_posts_callback',
 		'permission_callback' => '__return_true', // Adjust for security if needed
@@ -21,7 +21,7 @@ add_action('rest_api_init', function () {
 add_filter('rest_pre_serve_request', function ($served, $result, $request, $server) {
 	$route = untrailingslashit($request->get_route());
 
-	if ('/myplugin/v1/transactions' !== $route) {
+	if ('/htmxa/v1/transactions' !== $route) {
 		return $served;
 	}
 
@@ -32,8 +32,51 @@ add_filter('rest_pre_serve_request', function ($served, $result, $request, $serv
 	return true;
 }, 10, 4);
 
-function my_htmx_posts_callback($request) {
-	$html = '<h1>Transactions</h1>';
+function my_htmx_posts_callback() {
+	global $wpdb;
+
+	$table_name = $wpdb->prefix . 'htmxa_transactions';
+	$entities_table = $wpdb->prefix . 'htmxa_entities';
+	$categories_table = $wpdb->prefix . 'htmxa_categories';
+
+	$year = 2025;
+	$year_start = sprintf( '%04d-01-01 00:00:00', $year );
+	$next_year_start = sprintf( '%04d-01-01 00:00:00', $year + 1 );
+
+	$results = $wpdb->get_results(
+		$wpdb->prepare(
+			"SELECT t.*, e.name AS entity_name, c.name AS category_name
+			FROM $table_name t
+			LEFT JOIN $entities_table e ON t.entity_id = e.id
+			LEFT JOIN $categories_table c ON t.category_id = c.id
+			WHERE t.`date` >= %s AND t.`date` < %s
+			LIMIT %d",
+			$year_start,
+			$next_year_start,
+			1000
+		)
+	);
+	
+	ob_start();
+
+	foreach ( $results as $row ) : ?>
+		<tr>
+			<td><?php echo esc_html( date( 'M j, Y', strtotime( $row->date ) ) ); ?></td>
+			<td class="entityCell"><?php echo esc_html( ! empty( $row->entity_name ) ? $row->entity_name : $row->entity_id ); ?></td>
+			<td class="categoryCell"><?php echo esc_html( ! empty( $row->category_name ) ? $row->category_name : $row->category_id ); ?></td>
+			<td><span class="typeTag typeIncome"><?php echo transaction_type( $row->type ); ?></span></td>
+			<td><?php echo esc_html( '$' . number_format_i18n( ((int) $row->amount) / 100, 2 ) ); ?></td>
+			<td><?php echo esc_html( $row->description ); ?></td>
+			<td>
+				<div class="rowActions">
+					<button class="inlineEditButton">Edit</button>
+					<button class="inlineDeleteButton">Delete</button>
+				</div>
+			</td>
+		</tr>
+	<?php endforeach;
+	$html = ob_get_clean();
+	ob_end_flush();
 
 	return new WP_REST_Response($html, 200);
 }
@@ -71,3 +114,15 @@ function my_htmx_posts_callback($request) {
 
 // require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
 // dbDelta($sql);
+
+function transaction_type( $type) {
+	if ( $type == 1 ) {
+		return 'Income';
+	} elseif ( $type == 2 ) {
+		return 'Expense';
+	} elseif ( $type == 3 ) {
+		return 'Tax';
+	} else {
+		return 'Unknown';
+	}
+}

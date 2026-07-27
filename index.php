@@ -53,10 +53,10 @@ $results = $wpdb->get_results(
 ?>
 	<main class="shell">
 		<section class="appFrame">
-			<!-- <header class="topBar">
+			<header class="topBar">
 				<button class="primaryButton">+ Add Transaction</button>
 				<button class="secondaryButton">Logout</button>
-			</header> -->
+			</header>
 
 			<!-- <section class="metrics">
 				<article class="metricCard metricIncome">
@@ -89,7 +89,7 @@ $results = $wpdb->get_results(
 							<span class="transactionCount"><?php echo $wpdb->num_rows; ?> transactions</span>
 							<label class="yearFilter" for="year-filter">
 								<span>Year</span>
-								<select id="year-filter" name="year-filter" hx-get="/wp-json/htmxa/v1/transactions/" hx-target="#transactions">
+								<select id="year-filter" name="year" hx-get="/wp-json/htmxa/v1/transactions/" hx-trigger="change" hx-target="#transactions" hx-swap="innerHTML">
 									<option value="2026" selected>2026</option>
 									<option value="2025">2025</option>
 								</select>

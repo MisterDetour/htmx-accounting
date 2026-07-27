@@ -32,14 +32,16 @@ add_filter('rest_pre_serve_request', function ($served, $result, $request, $serv
 	return true;
 }, 10, 4);
 
-function my_htmx_posts_callback() {
+function my_htmx_posts_callback( WP_REST_Request $request ) {
 	global $wpdb;
 
 	$table_name = $wpdb->prefix . 'htmxa_transactions';
 	$entities_table = $wpdb->prefix . 'htmxa_entities';
 	$categories_table = $wpdb->prefix . 'htmxa_categories';
 
-	$year = 2025;
+	$requested_year = absint( $request->get_param( 'year' ) );
+	$current_year = (int) current_time( 'Y' );
+	$year = ( $requested_year >= 2000 && $requested_year <= ( $current_year + 1 ) ) ? $requested_year : $current_year;
 	$year_start = sprintf( '%04d-01-01 00:00:00', $year );
 	$next_year_start = sprintf( '%04d-01-01 00:00:00', $year + 1 );
 
@@ -59,24 +61,30 @@ function my_htmx_posts_callback() {
 	
 	ob_start();
 
-	foreach ( $results as $row ) : ?>
+	if ( empty( $results ) ) : ?>
 		<tr>
-			<td><?php echo esc_html( date( 'M j, Y', strtotime( $row->date ) ) ); ?></td>
-			<td class="entityCell"><?php echo esc_html( ! empty( $row->entity_name ) ? $row->entity_name : $row->entity_id ); ?></td>
-			<td class="categoryCell"><?php echo esc_html( ! empty( $row->category_name ) ? $row->category_name : $row->category_id ); ?></td>
-			<td><span class="typeTag typeIncome"><?php echo transaction_type( $row->type ); ?></span></td>
-			<td><?php echo esc_html( '$' . number_format_i18n( ((int) $row->amount) / 100, 2 ) ); ?></td>
-			<td><?php echo esc_html( $row->description ); ?></td>
-			<td>
-				<div class="rowActions">
-					<button class="inlineEditButton">Edit</button>
-					<button class="inlineDeleteButton">Delete</button>
-				</div>
-			</td>
+			<td colspan="7">No transactions found for <?php echo esc_html( $year ); ?>.</td>
 		</tr>
-	<?php endforeach;
+	<?php else :
+		foreach ( $results as $row ) : ?>
+			<tr>
+				<td><?php echo esc_html( date( 'M j, Y', strtotime( $row->date ) ) ); ?></td>
+				<td class="entityCell"><?php echo esc_html( ! empty( $row->entity_name ) ? $row->entity_name : $row->entity_id ); ?></td>
+				<td class="categoryCell"><?php echo esc_html( ! empty( $row->category_name ) ? $row->category_name : $row->category_id ); ?></td>
+				<td><span class="typeTag type<?php echo transaction_type( $row->type ); ?>"><?php echo transaction_type( $row->type ); ?></span></td>
+				<td><?php echo esc_html( '$' . number_format_i18n( ((int) $row->amount) / 100, 2 ) ); ?></td>
+				<td><?php echo esc_html( $row->description ); ?></td>
+				<td>
+					<div class="rowActions">
+						<button class="inlineEditButton">Edit</button>
+						<button class="inlineDeleteButton">Delete</button>
+					</div>
+				</td>
+			</tr>
+		<?php endforeach;
+	endif;
+
 	$html = ob_get_clean();
-	ob_end_flush();
 
 	return new WP_REST_Response($html, 200);
 }

@@ -16,12 +16,24 @@ add_action('rest_api_init', function () {
 		'callback'            => 'my_htmx_posts_callback',
 		'permission_callback' => '__return_true', // Adjust for security if needed
 	]);
+
+	register_rest_route('htmxa/v1', '/transactions/', [
+		'methods'             => 'POST',
+		'callback'            => 'my_htmx_create_transaction_callback',
+		'permission_callback' => '__return_true',
+	]);
+
+	register_rest_route('htmxa/v1', '/transactions/form/', [
+		'methods'             => 'GET',
+		'callback'            => 'my_htmx_transaction_form_callback',
+		'permission_callback' => '__return_true',
+	]);
 });
 
 add_filter('rest_pre_serve_request', function ($served, $result, $request, $server) {
 	$route = untrailingslashit($request->get_route());
 
-	if ('/htmxa/v1/transactions' !== $route) {
+	if (0 !== strpos($route, '/htmxa/v1/transactions')) {
 		return $served;
 	}
 
@@ -31,6 +43,35 @@ add_filter('rest_pre_serve_request', function ($served, $result, $request, $serv
 
 	return true;
 }, 10, 4);
+
+function my_htmx_render_transaction_rows( $results, $year ) {
+	ob_start();
+
+	if ( empty( $results ) ) : ?>
+		<tr>
+			<td colspan="7">No transactions found for <?php echo esc_html( $year ); ?>.</td>
+		</tr>
+	<?php else :
+		foreach ( $results as $row ) : ?>
+			<tr>
+				<td><?php echo esc_html( date( 'M j, Y', strtotime( $row->date ) ) ); ?></td>
+				<td class="entityCell"><?php echo esc_html( ! empty( $row->entity_name ) ? $row->entity_name : $row->entity_id ); ?></td>
+				<td class="categoryCell"><?php echo esc_html( ! empty( $row->category_name ) ? $row->category_name : $row->category_id ); ?></td>
+				<td><span class="typeTag type<?php echo transaction_type( $row->type ); ?>"><?php echo transaction_type( $row->type ); ?></span></td>
+				<td><?php echo esc_html( '$' . number_format_i18n( ((int) $row->amount) / 100, 2 ) ); ?></td>
+				<td><?php echo esc_html( $row->description ); ?></td>
+				<td>
+					<div class="rowActions">
+						<button class="inlineEditButton">Edit</button>
+						<button class="inlineDeleteButton">Delete</button>
+					</div>
+				</td>
+			</tr>
+		<?php endforeach;
+	endif;
+
+	return ob_get_clean();
+}
 
 function my_htmx_posts_callback( WP_REST_Request $request ) {
 	global $wpdb;
@@ -58,35 +99,115 @@ function my_htmx_posts_callback( WP_REST_Request $request ) {
 			1000
 		)
 	);
-	
-	ob_start();
 
-	if ( empty( $results ) ) : ?>
-		<tr>
-			<td colspan="7">No transactions found for <?php echo esc_html( $year ); ?>.</td>
-		</tr>
-	<?php else :
-		foreach ( $results as $row ) : ?>
-			<tr>
-				<td><?php echo esc_html( date( 'M j, Y', strtotime( $row->date ) ) ); ?></td>
-				<td class="entityCell"><?php echo esc_html( ! empty( $row->entity_name ) ? $row->entity_name : $row->entity_id ); ?></td>
-				<td class="categoryCell"><?php echo esc_html( ! empty( $row->category_name ) ? $row->category_name : $row->category_id ); ?></td>
-				<td><span class="typeTag type<?php echo transaction_type( $row->type ); ?>"><?php echo transaction_type( $row->type ); ?></span></td>
-				<td><?php echo esc_html( '$' . number_format_i18n( ((int) $row->amount) / 100, 2 ) ); ?></td>
-				<td><?php echo esc_html( $row->description ); ?></td>
-				<td>
-					<div class="rowActions">
-						<button class="inlineEditButton">Edit</button>
-						<button class="inlineDeleteButton">Delete</button>
-					</div>
-				</td>
-			</tr>
-		<?php endforeach;
-	endif;
-
-	$html = ob_get_clean();
+	$html = my_htmx_render_transaction_rows( $results, $year );
 
 	return new WP_REST_Response($html, 200);
+}
+
+function my_htmx_transaction_form_callback() {
+	global $wpdb;
+
+	$entities_table = $wpdb->prefix . 'htmxa_entities';
+	$categories_table = $wpdb->prefix . 'htmxa_categories';
+
+	$entities = $wpdb->get_results( "SELECT id, name FROM {$entities_table} ORDER BY name ASC LIMIT 500" );
+	$categories = $wpdb->get_results( "SELECT id, name FROM {$categories_table} ORDER BY name ASC LIMIT 500" );
+
+	ob_start();
+	?>
+	<form class="formCard" hx-post="/wp-json/htmxa/v1/transactions/" hx-target="#result-display" hx-swap="innerHTML" hx-include="#year-filter">
+		<div class="cardHeader">
+			<div>
+				<p class="eyebrow">New Entry</p>
+				<h2>Add a transaction</h2>
+			</div>
+		</div>
+		<p>
+			<label>Date<br><input type="date" name="date" required></label>
+		</p>
+		<p>
+			<label>Type<br>
+				<select name="type" required>
+					<option value="1">Income</option>
+					<option value="2">Expense</option>
+					<option value="3">Tax</option>
+				</select>
+			</label>
+		</p>
+		<p>
+			<label>Entity<br>
+				<select name="entity_id" required>
+					<option value="">Select entity</option>
+					<?php foreach ( $entities as $entity ) : ?>
+						<option value="<?php echo esc_attr( $entity->id ); ?>"><?php echo esc_html( $entity->name ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</label>
+		</p>
+		<p>
+			<label>Category<br>
+				<select name="category_id" required>
+					<option value="">Select category</option>
+					<?php foreach ( $categories as $category ) : ?>
+						<option value="<?php echo esc_attr( $category->id ); ?>"><?php echo esc_html( $category->name ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</label>
+		</p>
+		<p>
+			<label>Amount (USD)<br><input type="number" name="amount" step="0.01" min="0" required></label>
+		</p>
+		<p>
+			<label>Description<br><input type="text" name="description"></label>
+		</p>
+		<p>
+			<button class="primaryButton" type="submit">Save Transaction</button>
+		</p>
+	</form>
+	<?php
+
+	return new WP_REST_Response( ob_get_clean(), 200 );
+}
+
+function my_htmx_create_transaction_callback( WP_REST_Request $request ) {
+	global $wpdb;
+
+	$table_name = $wpdb->prefix . 'htmxa_transactions';
+
+	$type = absint( $request->get_param( 'type' ) );
+	$entity_id = absint( $request->get_param( 'entity_id' ) );
+	$category_id = absint( $request->get_param( 'category_id' ) );
+	$raw_amount = (string) $request->get_param( 'amount' );
+	$amount_cents = (int) round( (float) $raw_amount * 100 );
+	$date = sanitize_text_field( (string) $request->get_param( 'date' ) );
+	$description = sanitize_text_field( (string) $request->get_param( 'description' ) );
+
+	if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) || ! in_array( $type, array( 1, 2, 3 ), true ) || $entity_id < 1 || $category_id < 1 || $amount_cents < 0 ) {
+		return new WP_REST_Response( '<p>Could not save transaction. Please check all fields.</p>', 400 );
+	}
+
+	$inserted = $wpdb->insert(
+		$table_name,
+		array(
+			'type' => $type,
+			'date' => $date . ' 00:00:00',
+			'entity_id' => $entity_id,
+			'category_id' => $category_id,
+			'amount' => $amount_cents,
+			'description' => $description,
+		),
+		array( '%d', '%s', '%d', '%d', '%d', '%s' )
+	);
+
+	if ( false === $inserted ) {
+		return new WP_REST_Response( '<p>Database error while saving transaction.</p>', 500 );
+	}
+
+	$response = new WP_REST_Response( '<p>Transaction saved.</p>', 201 );
+	$response->header( 'HX-Trigger', 'refresh-transactions' );
+
+	return $response;
 }
 
 

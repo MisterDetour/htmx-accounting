@@ -69,7 +69,7 @@ function my_htmx_render_transaction_rows( $results, $year ) {
 				<td>
 					<div class="rowActions">
 						<button class="inlineEditButton">Edit</button>
-						<button class="inlineDeleteButton" type="button" hx-delete="/wp-json/htmxa/v1/transactions/<?php echo esc_attr( $row->id ); ?>/" hx-confirm="Delete this transaction?" hx-target="#result-display" hx-swap="innerHTML">Delete</button>
+						<button class="inlineDeleteButton" type="button" hx-delete="/wp-json/htmxa/v1/transactions/<?php echo esc_attr( $row->id ); ?>/" hx-confirm="Delete this transaction?" hx-target="closest tr" hx-swap="outerHTML">Delete</button>
 					</div>
 				</td>
 			</tr>
@@ -240,7 +240,7 @@ function my_htmx_delete_transaction_callback( WP_REST_Request $request ) {
 		return new WP_REST_Response( '<p>Transaction not found.</p>', 404 );
 	}
 
-	$response = new WP_REST_Response( '<p>Transaction deleted.</p>', 200 );
+	$response = new WP_REST_Response( '', 200 );
 	$response->header( 'HX-Trigger', 'refresh-transactions' );
 
 	return $response;

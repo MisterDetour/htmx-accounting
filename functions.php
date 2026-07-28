@@ -22,19 +22,19 @@ add_action( 'rest_api_init', function () {
 	]);
 
 	// Create a new transaction
-	register_rest_route( 'htmxa/v1', '/transactions/', [
+	register_rest_route( 'htmxa/v1', '/transaction/', [
 		'methods'             => 'POST',
 		'callback'            => 'my_htmx_create_transaction_callback',
 		'permission_callback' => '__return_true',
 	]);
 
-	register_rest_route( 'htmxa/v1', '/transactions/form/', [
+	register_rest_route( 'htmxa/v1', '/transaction/form/', [
 		'methods'             => 'GET',
 		'callback'            => 'my_htmx_transaction_form_callback',
 		'permission_callback' => '__return_true',
 	]);
 
-	register_rest_route( 'htmxa/v1', '/transactions/(?P<id>\d+)/', [
+	register_rest_route( 'htmxa/v1', '/transaction/(?P<id>\d+)/', [
 		'methods'             => 'DELETE',
 		'callback'            => 'my_htmx_delete_transaction_callback',
 		'permission_callback' => '__return_true',
@@ -74,7 +74,7 @@ function my_htmx_render_transaction_rows( $results, $year ) {
 				<td>
 					<div class="row-actions">
 						<button class="inline-edit-button">Edit</button>
-						<button class="inline-delete-button" type="button" hx-delete="/wp-json/htmxa/v1/transactions/<?php echo esc_attr( $row->id ); ?>/" hx-confirm="Delete this transaction?" hx-target="closest tr" hx-swap="outerHTML">Delete</button>
+						<button class="inline-delete-button" type="button" hx-delete="/wp-json/htmxa/v1/transaction/<?php echo esc_attr( $row->id ); ?>/" hx-confirm="Delete this transaction?" hx-target="closest tr" hx-swap="outerHTML">Delete</button>
 					</div>
 				</td>
 			</tr>
@@ -131,7 +131,7 @@ function my_htmx_transaction_form_callback() {
 
 	ob_start();
 	?>
-	<form class="form form-card" hx-post="/wp-json/htmxa/v1/transactions/" hx-target="#result-display" hx-swap="innerHTML" hx-include="#year-filter">
+	<form class="form form-card" hx-post="/wp-json/htmxa/v1/transaction/" hx-target="#result-display" hx-swap="innerHTML" hx-include="#year-filter">
 		<div class="card-header">
 			<div>
 				<p class="eyebrow">New Entry</p>

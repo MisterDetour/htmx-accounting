@@ -16,7 +16,7 @@
 	<main class="shell">
 		<section class="app-frame">
 			<header class="top-bar">
-				<button class="primary-button" type="button" hx-get="/wp-json/htmxa/v1/transactions/form/" hx-target="#result-display" hx-swap="innerHTML">+ Add Transaction</button>
+				<button class="primary-button" type="button" hx-get="/wp-json/htmxa/v1/transaction/form/" hx-target="#result-display" hx-swap="innerHTML">+ Add Transaction</button>
 				<!-- <button class="secondary-button">Logout</button> -->
 			</header>
 

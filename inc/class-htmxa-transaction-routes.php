@@ -10,7 +10,7 @@ class Htmxa_Transaction_Routes {
 	}
 
 	public function register_routes() {
-		register_rest_route( 'htmxa/v1', '/transaction/', array(
+		register_rest_route( 'htmxa/v1', '/transactions/', array(
 			'methods'             => 'GET',
 			'callback'            => array( $this, 'transactions_callback' ),
 			'permission_callback' => '__return_true',
@@ -38,7 +38,7 @@ class Htmxa_Transaction_Routes {
 	public function serve_html_response( $served, $result, $request, $server ) {
 		$route = untrailingslashit( $request->get_route() );
 
-		if ( 0 !== strpos( $route, '/htmxa/v1/transaction' ) ) {
+		if ( 0 !== strpos( $route, '/htmxa/v1/transaction' ) && 0 !== strpos( $route, '/htmxa/v1/transactions' ) ) {
 			return $served;
 		}
 

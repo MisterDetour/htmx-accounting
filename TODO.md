@@ -1,6 +1,5 @@
 # To Dos
 
-- Organize code
 - Setup repo
 - Add google font
 - Review all html & css

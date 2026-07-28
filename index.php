@@ -86,7 +86,7 @@ $results = $wpdb->get_results(
 						</div>
 
 						<div class="sectionActions">
-							<span class="transactionCount"><?php echo $wpdb->num_rows; ?> transactions</span>
+							<!-- <span class="transactionCount"><?php echo $wpdb->num_rows; ?> transactions</span> -->
 							<label class="yearFilter" for="year-filter">
 								<span>Year</span>
 								<select id="year-filter" name="year" hx-get="/wp-json/htmxa/v1/transactions/" hx-trigger="change, refresh-transactions from:body" hx-target="#transactions" hx-swap="innerHTML">

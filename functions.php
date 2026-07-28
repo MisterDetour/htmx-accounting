@@ -122,7 +122,7 @@ function my_htmx_transaction_form_callback() {
 
 	ob_start();
 	?>
-	<form class="formCard" hx-post="/wp-json/htmxa/v1/transactions/" hx-target="#result-display" hx-swap="innerHTML" hx-include="#year-filter">
+	<form class="form formCard" hx-post="/wp-json/htmxa/v1/transactions/" hx-target="#result-display" hx-swap="innerHTML" hx-include="#year-filter">
 		<div class="cardHeader">
 			<div>
 				<p class="eyebrow">New Entry</p>

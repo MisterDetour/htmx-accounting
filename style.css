@@ -370,6 +370,51 @@ body {
 	padding: 12px 14px;
 }
 
+.formCard.form {
+	gap: 16px;
+}
+
+.formCard.form p {
+	margin: 0;
+}
+
+.formCard.form label {
+	gap: 10px;
+	color: var(--muted);
+	font-size: 0.9rem;
+	line-height: 1.35;
+}
+
+.formCard.form input,
+.formCard.form select {
+	border: 1px solid rgba(223, 187, 87, 0.16);
+	border-radius: 16px;
+	background: rgba(255, 255, 255, 0.05);
+	color: var(--text);
+	padding: 13px 14px;
+	transition:
+		border-color 140ms ease,
+		box-shadow 140ms ease,
+		background-color 140ms ease;
+}
+
+.formCard.form input:focus,
+.formCard.form select:focus {
+	outline: none;
+	border-color: var(--line-strong);
+	background: rgba(255, 255, 255, 0.07);
+	box-shadow: 0 0 0 4px rgba(244, 198, 93, 0.12);
+}
+
+.formCard.form input:hover,
+.formCard.form select:hover {
+	border-color: rgba(223, 187, 87, 0.28);
+}
+
+.formCard.form input::placeholder {
+	color: rgba(197, 184, 162, 0.7);
+}
+
 .formActions {
 	display: flex;
 	gap: 12px;

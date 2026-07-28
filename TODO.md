@@ -1,5 +1,6 @@
 # To Dos
 
+- Object oriented? Views files. Move form directly into html instead of callback.
 - Setup repo
 - Add google font
 - Review all html & css

@@ -75,7 +75,7 @@
 								</tr>
 							</thead>
 							<tbody id="transactions">
-								<?php echo my_htmx_get_transactions(); ?>
+								<?php echo htmxa_get_transactions(); ?>
 							</tbody>
 						</table>
 					</div>

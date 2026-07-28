@@ -371,6 +371,7 @@ body {
 
 .form-card.form {
 	gap: 16px;
+	margin-bottom: 20px;
 }
 
 .form-card.form p {

@@ -1,0 +1,145 @@
+<?php
+
+class Htmxa_Transaction_Routes {
+	private $repository;
+	private $renderer;
+
+	public function __construct( Htmxa_Transaction_Repository $repository, Htmxa_Transaction_Renderer $renderer ) {
+		$this->repository = $repository;
+		$this->renderer = $renderer;
+	}
+
+	public function register_routes() {
+		register_rest_route( 'htmxa/v1', '/transaction/', array(
+			'methods'             => 'GET',
+			'callback'            => array( $this, 'transactions_callback' ),
+			'permission_callback' => '__return_true',
+		) );
+
+		register_rest_route( 'htmxa/v1', '/transaction/', array(
+			'methods'             => 'POST',
+			'callback'            => array( $this, 'create_transaction_callback' ),
+			'permission_callback' => '__return_true',
+		) );
+
+		register_rest_route( 'htmxa/v1', '/transaction/form/', array(
+			'methods'             => 'GET',
+			'callback'            => array( $this, 'transaction_form_callback' ),
+			'permission_callback' => '__return_true',
+		) );
+
+		register_rest_route( 'htmxa/v1', '/transaction/(?P<id>\d+)/', array(
+			'methods'             => 'DELETE',
+			'callback'            => array( $this, 'delete_transaction_callback' ),
+			'permission_callback' => '__return_true',
+		) );
+	}
+
+	public function serve_html_response( $served, $result, $request, $server ) {
+		$route = untrailingslashit( $request->get_route() );
+
+		if ( 0 !== strpos( $route, '/htmxa/v1/transaction' ) ) {
+			return $served;
+		}
+
+		$response = rest_ensure_response( $result );
+		header( 'Content-Type: text/html; charset=' . get_option( 'blog_charset' ) );
+		echo $response->get_data();
+
+		return true;
+	}
+
+	public function transactions_callback( WP_REST_Request $request ) {
+		$requested_year = absint( $request->get_param( 'year' ) );
+
+		return new WP_REST_Response( $this->render_transactions_html( $requested_year ), 200 );
+	}
+
+	public function transaction_form_callback() {
+		$entities = $this->repository->get_entities();
+		$categories = $this->repository->get_categories();
+
+		return new WP_REST_Response( $this->renderer->render_transaction_form( $entities, $categories ), 200 );
+	}
+
+	public function create_transaction_callback( WP_REST_Request $request ) {
+		$data = $this->build_transaction_payload( $request );
+
+		if ( ! $this->is_valid_transaction_payload( $data ) ) {
+			return new WP_REST_Response( '<p>Could not save transaction. Please check all fields.</p>', 400 );
+		}
+
+		$inserted = $this->repository->create_transaction( $data );
+
+		if ( false === $inserted ) {
+			return new WP_REST_Response( '<p>Database error while saving transaction.</p>', 500 );
+		}
+
+		$response = new WP_REST_Response( '<p>Transaction saved.</p>', 201 );
+		$response->header( 'HX-Trigger', 'refresh-transactions' );
+
+		return $response;
+	}
+
+	public function delete_transaction_callback( WP_REST_Request $request ) {
+		$transaction_id = absint( $request->get_param( 'id' ) );
+
+		if ( $transaction_id < 1 ) {
+			return new WP_REST_Response( '<p>Invalid transaction ID.</p>', 400 );
+		}
+
+		$deleted = $this->repository->delete_transaction( $transaction_id );
+
+		if ( false === $deleted ) {
+			return new WP_REST_Response( '<p>Database error while deleting transaction.</p>', 500 );
+		}
+
+		if ( 0 === $deleted ) {
+			return new WP_REST_Response( '<p>Transaction not found.</p>', 404 );
+		}
+
+		$response = new WP_REST_Response( '', 200 );
+		$response->header( 'HX-Trigger', 'refresh-transactions' );
+
+		return $response;
+	}
+
+	public function render_transactions_html( $requested_year = false ) {
+		$transaction_data = $this->repository->get_transactions_by_year( $requested_year );
+
+		return $this->renderer->render_transactions_rows( $transaction_data['results'], $transaction_data['year'] );
+	}
+
+	private function build_transaction_payload( WP_REST_Request $request ) {
+		$raw_amount = (string) $request->get_param( 'amount' );
+
+		return array(
+			'type'         => absint( $request->get_param( 'type' ) ),
+			'entity_id'    => absint( $request->get_param( 'entity_id' ) ),
+			'category_id'  => absint( $request->get_param( 'category_id' ) ),
+			'amount_cents' => (int) round( (float) $raw_amount * 100 ),
+			'date'         => sanitize_text_field( (string) $request->get_param( 'date' ) ),
+			'description'  => sanitize_text_field( (string) $request->get_param( 'description' ) ),
+		);
+	}
+
+	private function is_valid_transaction_payload( $data ) {
+		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $data['date'] ) ) {
+			return false;
+		}
+
+		if ( ! in_array( $data['type'], array( 1, 2, 3 ), true ) ) {
+			return false;
+		}
+
+		if ( $data['entity_id'] < 1 || $data['category_id'] < 1 ) {
+			return false;
+		}
+
+		if ( $data['amount_cents'] < 0 ) {
+			return false;
+		}
+
+		return true;
+	}
+}

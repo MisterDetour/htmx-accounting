@@ -1,0 +1,72 @@
+<?php
+
+class Htmxa_Transaction_Repository {
+	private $wpdb;
+	private $transactions_table;
+	private $entities_table;
+	private $categories_table;
+
+	public function __construct( wpdb $wpdb ) {
+		$this->wpdb = $wpdb;
+		$this->transactions_table = $this->wpdb->prefix . 'htmxa_transactions';
+		$this->entities_table = $this->wpdb->prefix . 'htmxa_entities';
+		$this->categories_table = $this->wpdb->prefix . 'htmxa_categories';
+	}
+
+	public function get_transactions_by_year( $requested_year = false ) {
+		$current_year = (int) current_time( 'Y' );
+		$year = ( $requested_year >= 2000 && $requested_year <= ( $current_year + 1 ) ) ? (int) $requested_year : $current_year;
+		$year_start = sprintf( '%04d-01-01 00:00:00', $year );
+		$next_year_start = sprintf( '%04d-01-01 00:00:00', $year + 1 );
+
+		$results = $this->wpdb->get_results(
+			$this->wpdb->prepare(
+				"SELECT t.*, e.name AS entity_name, c.name AS category_name
+				FROM {$this->transactions_table} t
+				LEFT JOIN {$this->entities_table} e ON t.entity_id = e.id
+				LEFT JOIN {$this->categories_table} c ON t.category_id = c.id
+				WHERE t.`date` >= %s AND t.`date` < %s
+				LIMIT %d",
+				$year_start,
+				$next_year_start,
+				1000
+			)
+		);
+
+		return array(
+			'results' => $results,
+			'year'    => $year,
+		);
+	}
+
+	public function get_entities() {
+		return $this->wpdb->get_results( "SELECT id, name FROM {$this->entities_table} ORDER BY name ASC LIMIT 500" );
+	}
+
+	public function get_categories() {
+		return $this->wpdb->get_results( "SELECT id, name FROM {$this->categories_table} ORDER BY name ASC LIMIT 500" );
+	}
+
+	public function create_transaction( $data ) {
+		return $this->wpdb->insert(
+			$this->transactions_table,
+			array(
+				'type'        => $data['type'],
+				'date'        => $data['date'] . ' 00:00:00',
+				'entity_id'   => $data['entity_id'],
+				'category_id' => $data['category_id'],
+				'amount'      => $data['amount_cents'],
+				'description' => $data['description'],
+			),
+			array( '%d', '%s', '%d', '%d', '%d', '%s' )
+		);
+	}
+
+	public function delete_transaction( $transaction_id ) {
+		return $this->wpdb->delete(
+			$this->transactions_table,
+			array( 'id' => $transaction_id ),
+			array( '%d' )
+		);
+	}
+}

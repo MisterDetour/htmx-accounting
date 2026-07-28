@@ -51,12 +51,12 @@ body {
 	padding: 28px;
 }
 
-.appFrame {
+.app-frame {
 	max-width: 1440px;
 	margin: 0 auto;
 }
 
-.topBar {
+.top-bar {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -64,11 +64,11 @@ body {
 	margin-bottom: 24px;
 }
 
-.primaryButton,
-.secondaryButton,
-.ghostButton,
-.inlineEditButton,
-.inlineDeleteButton {
+.primary-button,
+.secondary-button,
+.ghost-button,
+.inline-edit-button,
+.inline-delete-button {
 	border: 1px solid transparent;
 	border-radius: 999px;
 	cursor: pointer;
@@ -80,15 +80,15 @@ body {
 		color 140ms ease;
 }
 
-.primaryButton:hover,
-.secondaryButton:hover,
-.ghostButton:hover,
-.inlineEditButton:hover,
-.inlineDeleteButton:hover {
+.primary-button:hover,
+.secondary-button:hover,
+.ghost-button:hover,
+.inline-edit-button:hover,
+.inline-delete-button:hover {
 	transform: translateY(-1px);
 }
 
-.primaryButton {
+.primary-button {
 	background: linear-gradient(135deg, #ffd676 0%, #f2b841 100%);
 	color: #2a1d10;
 	padding: 12px 18px;
@@ -96,15 +96,15 @@ body {
 	box-shadow: 0 14px 30px rgba(242, 184, 65, 0.2);
 }
 
-.secondaryButton,
-.ghostButton {
+.secondary-button,
+.ghost-button {
 	background: rgba(255, 255, 255, 0.02);
 	color: var(--text);
 	border-color: var(--line);
 	padding: 12px 18px;
 }
 
-.ghostButton {
+.ghost-button {
 	padding: 8px 14px;
 }
 
@@ -115,7 +115,7 @@ body {
 	margin-bottom: 24px;
 }
 
-.metricCard {
+.metric-card {
 	padding: 20px 22px;
 	border-radius: var(--radius-md);
 	border: 1px solid var(--line);
@@ -127,7 +127,7 @@ body {
 	box-shadow: var(--shadow);
 }
 
-.metricCard p {
+.metric-card p {
 	margin: 0 0 8px;
 	color: var(--muted);
 	font-size: 0.8rem;
@@ -135,36 +135,36 @@ body {
 	text-transform: uppercase;
 }
 
-.metricCard strong {
+.metric-card strong {
 	font-size: clamp(1.3rem, 1.9vw, 2rem);
 }
 
-.metricIncome {
+.metric-income {
 	border-color: rgba(147, 211, 154, 0.24);
 }
 
-.metricExpense {
+.metric-expense {
 	border-color: rgba(255, 142, 133, 0.24);
 }
 
-.metricProfit {
+.metric-profit {
 	border-color: rgba(244, 198, 93, 0.3);
 }
 
-.metricTax {
+.metric-tax {
 	border-color: rgba(140, 184, 255, 0.28);
 }
 
-/* .contentGrid {
+/* .content-grid {
 	display: grid;
 	grid-template-columns: minmax(0, 2.4fr) minmax(320px, 0.95fr);
 	gap: 22px;
 } */
 
-.tableSection,
-.formCard,
-.summaryCard,
-.loggedOutCard {
+.table-section,
+.form-card,
+.summary-card,
+.logged-out-card {
 	border-radius: var(--radius-lg);
 	border: 1px solid var(--line);
 	background: linear-gradient(
@@ -175,19 +175,19 @@ body {
 	box-shadow: var(--shadow);
 }
 
-.tableSection {
+.table-section {
 	padding: 24px;
 }
 
-.sectionHeader,
-.cardHeader {
+.section-header,
+.card-header {
 	display: flex;
 	justify-content: space-between;
 	align-items: flex-start;
 	gap: 16px;
 }
 
-.sectionHeader {
+.section-header {
 	margin-bottom: 18px;
 }
 
@@ -199,22 +199,22 @@ body {
 	text-transform: uppercase;
 }
 
-.pageTitle,
-.loggedOutTitle,
-.cardHeader h2 {
+.page-title,
+.logged-out-title,
+.card-header h2 {
 	margin: 0;
 	font-size: clamp(1.45rem, 1.5vw, 2.1rem);
 	line-height: 1.05;
 }
 
-.sectionActions {
+.section-actions {
 	display: flex;
 	align-items: center;
 	gap: 12px;
 	flex-wrap: wrap;
 }
 
-.transactionCount {
+.transaction-count {
 	padding: 10px 14px;
 	border-radius: 999px;
 	border: 1px solid var(--line);
@@ -223,7 +223,7 @@ body {
 	font-size: 0.9rem;
 }
 
-.yearFilter {
+.year-filter {
 	display: flex;
 	align-items: center;
 	gap: 10px;
@@ -233,12 +233,12 @@ body {
 	background: rgba(255, 255, 255, 0.03);
 }
 
-.yearFilter span {
+.year-filter span {
 	color: var(--muted);
 	font-size: 0.9rem;
 }
 
-.yearFilter select,
+.year-filter select,
 .form input,
 .form select {
 	border: 1px solid var(--line);
@@ -248,11 +248,11 @@ body {
 	font: inherit;
 }
 
-.yearFilter select {
+.year-filter select {
 	padding: 8px 10px;
 }
 
-.tableWrap {
+.table-wrap {
 	overflow: auto;
 	border-radius: 20px;
 	border: 1px solid var(--line);
@@ -286,12 +286,12 @@ body {
 	background: rgba(244, 198, 93, 0.05);
 }
 
-.entityCell,
-.categoryCell {
+.entity-cell,
+.category-cell {
 	color: var(--gold);
 }
 
-.typeTag {
+.type-tag {
 	display: inline-flex;
 	padding: 6px 10px;
 	border-radius: 999px;
@@ -300,41 +300,41 @@ body {
 	border: 1px solid transparent;
 }
 
-.typeIncome {
+.type-income {
 	color: var(--green);
 	background: rgba(147, 211, 154, 0.12);
 	border-color: rgba(147, 211, 154, 0.22);
 }
 
-.typeExpense {
+.type-expense {
 	color: var(--red);
 	background: rgba(255, 142, 133, 0.12);
 	border-color: rgba(255, 142, 133, 0.22);
 }
 
-.typeTax {
+.type-tax {
 	color: var(--blue);
 	background: rgba(140, 184, 255, 0.12);
 	border-color: rgba(140, 184, 255, 0.24);
 }
 
-.rowActions {
+.row-actions {
 	display: flex;
 	gap: 10px;
 }
 
-.inlineEditButton,
-.inlineDeleteButton {
+.inline-edit-button,
+.inline-delete-button {
 	background: transparent;
 	padding: 0;
 	font-size: 0.86rem;
 }
 
-.inlineEditButton {
+.inline-edit-button {
 	color: #8cb8ff;
 }
 
-.inlineDeleteButton {
+.inline-delete-button {
 	color: #ff8e85;
 }
 
@@ -343,8 +343,8 @@ body {
 	gap: 22px;
 }
 
-.formCard,
-.summaryCard {
+.form-card,
+.summary-card {
 	padding: 22px;
 }
 
@@ -370,23 +370,23 @@ body {
 	padding: 12px 14px;
 }
 
-.formCard.form {
+.form-card.form {
 	gap: 16px;
 }
 
-.formCard.form p {
+.form-card.form p {
 	margin: 0;
 }
 
-.formCard.form label {
+.form-card.form label {
 	gap: 10px;
 	color: var(--muted);
 	font-size: 0.9rem;
 	line-height: 1.35;
 }
 
-.formCard.form input,
-.formCard.form select {
+.form-card.form input,
+.form-card.form select {
 	border: 1px solid rgba(223, 187, 87, 0.16);
 	border-radius: 16px;
 	background: rgba(255, 255, 255, 0.05);
@@ -398,37 +398,37 @@ body {
 		background-color 140ms ease;
 }
 
-.formCard.form input:focus,
-.formCard.form select:focus {
+.form-card.form input:focus,
+.form-card.form select:focus {
 	outline: none;
 	border-color: var(--line-strong);
 	background: rgba(255, 255, 255, 0.07);
 	box-shadow: 0 0 0 4px rgba(244, 198, 93, 0.12);
 }
 
-.formCard.form input:hover,
-.formCard.form select:hover {
+.form-card.form input:hover,
+.form-card.form select:hover {
 	border-color: rgba(223, 187, 87, 0.28);
 }
 
-.formCard.form input::placeholder {
+.form-card.form input::placeholder {
 	color: rgba(197, 184, 162, 0.7);
 }
 
-.formActions {
+.form-actions {
 	display: flex;
 	gap: 12px;
 	flex-wrap: wrap;
 	margin-top: 6px;
 }
 
-.collapsedCopy,
-.loggedOutCopy {
+.collapsed-copy,
+.logged-out-copy {
 	color: var(--muted);
 	line-height: 1.6;
 }
 
-.summaryCard {
+.summary-card {
 	background: linear-gradient(
 		180deg,
 		rgba(34, 28, 33, 0.98),
@@ -436,11 +436,11 @@ body {
 	);
 }
 
-.listBlock {
+.list-block {
 	margin-top: 24px;
 }
 
-.listBlock h3 {
+.list-block h3 {
 	margin: 0 0 10px;
 	color: var(--text);
 	font-size: 0.95rem;
@@ -448,7 +448,7 @@ body {
 	text-transform: uppercase;
 }
 
-.listBlock ul {
+.list-block ul {
 	list-style: none;
 	margin: 0;
 	padding: 0;
@@ -456,7 +456,7 @@ body {
 	gap: 10px;
 }
 
-.listBlock li {
+.list-block li {
 	display: flex;
 	justify-content: space-between;
 	gap: 16px;
@@ -466,7 +466,7 @@ body {
 	border: 1px solid rgba(223, 187, 87, 0.1);
 }
 
-.loggedOutCard {
+.logged-out-card {
 	max-width: 640px;
 	margin: 12vh auto 0;
 	padding: 32px;
@@ -474,11 +474,11 @@ body {
 
 @media (max-width: 1180px) {
 	.metrics,
-	.contentGrid {
+	.content-grid {
 		grid-template-columns: 1fr 1fr;
 	}
 
-	.contentGrid {
+	.content-grid {
 		grid-template-columns: 1fr;
 	}
 }
@@ -488,10 +488,10 @@ body {
 		padding: 18px;
 	}
 
-	.topBar,
-	.sectionHeader,
-	.cardHeader,
-	.formActions {
+	.top-bar,
+	.section-header,
+	.card-header,
+	.form-actions {
 		flex-direction: column;
 		align-items: stretch;
 	}
@@ -500,10 +500,10 @@ body {
 		grid-template-columns: 1fr;
 	}
 
-	.tableSection,
-	.formCard,
-	.summaryCard,
-	.loggedOutCard {
+	.table-section,
+	.form-card,
+	.summary-card,
+	.logged-out-card {
 		padding: 18px;
 	}
 }

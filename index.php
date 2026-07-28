@@ -52,42 +52,42 @@ $results = $wpdb->get_results(
 // }
 ?>
 	<main class="shell">
-		<section class="appFrame">
-			<header class="topBar">
-				<button class="primaryButton" type="button" hx-get="/wp-json/htmxa/v1/transactions/form/" hx-target="#result-display" hx-swap="innerHTML">+ Add Transaction</button>
-				<!-- <button class="secondaryButton">Logout</button> -->
+		<section class="app-frame">
+			<header class="top-bar">
+				<button class="primary-button" type="button" hx-get="/wp-json/htmxa/v1/transactions/form/" hx-target="#result-display" hx-swap="innerHTML">+ Add Transaction</button>
+				<!-- <button class="secondary-button">Logout</button> -->
 			</header>
 
 			<!-- <section class="metrics">
-				<article class="metricCard metricIncome">
+				<article class="metric-card metric-income">
 					<p>Income</p>
 					<strong>$23,742.50</strong>
 				</article>
-				<article class="metricCard metricExpense">
+				<article class="metric-card metric-expense">
 					<p>Expenses</p>
 					<strong>$216.18</strong>
 				</article>
-				<article class="metricCard metricProfit">
+				<article class="metric-card metric-profit">
 					<p>Profit</p>
 					<strong>$13,266.32</strong>
 				</article>
-				<article class="metricCard metricTax">
+				<article class="metric-card metric-tax">
 					<p>Taxes</p>
 					<strong>$10,260.00</strong>
 				</article>
 			</section> -->
 
-			<section class="contentGrid">
-				<div class="tableSection">
-					<div class="sectionHeader">
+			<section class="content-grid">
+				<div class="table-section">
+					<div class="section-header">
 						<div>
 							<p class="eyebrow">Transaction Ledger</p>
-							<h1 class="pageTitle">Accounting dashboard</h1>
+							<h1 class="page-title">Accounting dashboard</h1>
 						</div>
 
-						<div class="sectionActions">
-							<!-- <span class="transactionCount"><?php echo $wpdb->num_rows; ?> transactions</span> -->
-							<label class="yearFilter" for="year-filter">
+						<div class="section-actions">
+							<!-- <span class="transaction-count"><?php echo $wpdb->num_rows; ?> transactions</span> -->
+							<label class="year-filter" for="year-filter">
 								<span>Year</span>
 								<select id="year-filter" name="year" hx-get="/wp-json/htmxa/v1/transactions/" hx-trigger="change, refresh-transactions from:body" hx-target="#transactions" hx-swap="innerHTML">
 									<option value="2026" selected>2026</option>
@@ -99,7 +99,7 @@ $results = $wpdb->get_results(
 
 					<div id="result-display"></div>
 
-					<div class="tableWrap">
+					<div class="table-wrap">
 						<table class="table">
 							<thead>
 								<tr>
@@ -116,15 +116,15 @@ $results = $wpdb->get_results(
 								<?php foreach ( $results as $row ) : ?>
 									<tr>
 										<td><?php echo esc_html( date( 'M j, Y', strtotime( $row->date ) ) ); ?></td>
-										<td class="entityCell"><?php echo esc_html( ! empty( $row->entity_name ) ? $row->entity_name : $row->entity_id ); ?></td>
-										<td class="categoryCell"><?php echo esc_html( ! empty( $row->category_name ) ? $row->category_name : $row->category_id ); ?></td>
-										<td><span class="typeTag type<?php echo transaction_type( $row->type ); ?>"><?php echo transaction_type( $row->type ); ?></span></td>
+										<td class="entity-cell"><?php echo esc_html( ! empty( $row->entity_name ) ? $row->entity_name : $row->entity_id ); ?></td>
+										<td class="category-cell"><?php echo esc_html( ! empty( $row->category_name ) ? $row->category_name : $row->category_id ); ?></td>
+										<td><span class="type-tag type-<?php echo esc_attr( strtolower( transaction_type( $row->type ) ) ); ?>"><?php echo transaction_type( $row->type ); ?></span></td>
 										<td><?php echo esc_html( '$' . number_format_i18n( ((int) $row->amount) / 100, 2 ) ); ?></td>
 										<td><?php echo esc_html( $row->description ); ?></td>
 										<td>
-											<div class="rowActions">
-												<button class="inlineEditButton">Edit</button>
-												<button class="inlineDeleteButton" type="button" hx-delete="/wp-json/htmxa/v1/transactions/<?php echo esc_attr( $row->id ); ?>/" hx-confirm="Delete this transaction?" hx-target="closest tr" hx-swap="outerHTML">Delete</button>
+											<div class="row-actions">
+												<button class="inline-edit-button">Edit</button>
+												<button class="inline-delete-button" type="button" hx-delete="/wp-json/htmxa/v1/transactions/<?php echo esc_attr( $row->id ); ?>/" hx-confirm="Delete this transaction?" hx-target="closest tr" hx-swap="outerHTML">Delete</button>
 											</div>
 										</td>
 									</tr>
@@ -134,30 +134,30 @@ $results = $wpdb->get_results(
 					</div>
 				</div>
 
-				<!-- <aside class="sidebar">
-					<section class="formCard">
-						<div class="cardHeader">
+					<!-- <aside class="sidebar">
+						<section class="form-card">
+						<div class="card-header">
 							<div>
 								<p class="eyebrow">New Entry</p>
 								<h2>Add a transaction</h2>
 							</div>
-							<button class="ghostButton">Show</button>
+							<button class="ghost-button">Show</button>
 						</div>
-						<p class="collapsedCopy">
+						<p class="collapsed-copy">
 							Open the form to add invoices, vendor bills, or tax payments.
 						</p>
 					</section>
 
-					<section class="summaryCard">
-						<div class="cardHeader">
+					<section class="summary-card">
+						<div class="card-header">
 							<div>
 								<p class="eyebrow">Yearly Snapshot</p>
 								<h2>2026 expense summary</h2>
 							</div>
-							<button class="ghostButton">Reset Demo</button>
+							<button class="ghost-button">Reset Demo</button>
 						</div>
 
-						<div class="listBlock">
+						<div class="list-block">
 							<h3>Entities</h3>
 							<ul>
 								<li><span>Red Krypton</span><strong>$21,710.00</strong></li>
@@ -169,7 +169,7 @@ $results = $wpdb->get_results(
 							</ul>
 						</div>
 
-						<div class="listBlock">
+						<div class="list-block">
 							<h3>Categories</h3>
 							<ul>
 								<li><span>Web Development</span><strong>$23,742.50</strong></li>

@@ -61,15 +61,15 @@ function my_htmx_render_transaction_rows( $results, $year ) {
 		foreach ( $results as $row ) : ?>
 			<tr>
 				<td><?php echo esc_html( date( 'M j, Y', strtotime( $row->date ) ) ); ?></td>
-				<td class="entityCell"><?php echo esc_html( ! empty( $row->entity_name ) ? $row->entity_name : $row->entity_id ); ?></td>
-				<td class="categoryCell"><?php echo esc_html( ! empty( $row->category_name ) ? $row->category_name : $row->category_id ); ?></td>
-				<td><span class="typeTag type<?php echo transaction_type( $row->type ); ?>"><?php echo transaction_type( $row->type ); ?></span></td>
+				<td class="entity-cell"><?php echo esc_html( ! empty( $row->entity_name ) ? $row->entity_name : $row->entity_id ); ?></td>
+				<td class="category-cell"><?php echo esc_html( ! empty( $row->category_name ) ? $row->category_name : $row->category_id ); ?></td>
+				<td><span class="type-tag type-<?php echo esc_attr( strtolower( transaction_type( $row->type ) ) ); ?>"><?php echo transaction_type( $row->type ); ?></span></td>
 				<td><?php echo esc_html( '$' . number_format_i18n( ((int) $row->amount) / 100, 2 ) ); ?></td>
 				<td><?php echo esc_html( $row->description ); ?></td>
 				<td>
-					<div class="rowActions">
-						<button class="inlineEditButton">Edit</button>
-						<button class="inlineDeleteButton" type="button" hx-delete="/wp-json/htmxa/v1/transactions/<?php echo esc_attr( $row->id ); ?>/" hx-confirm="Delete this transaction?" hx-target="closest tr" hx-swap="outerHTML">Delete</button>
+					<div class="row-actions">
+						<button class="inline-edit-button">Edit</button>
+						<button class="inline-delete-button" type="button" hx-delete="/wp-json/htmxa/v1/transactions/<?php echo esc_attr( $row->id ); ?>/" hx-confirm="Delete this transaction?" hx-target="closest tr" hx-swap="outerHTML">Delete</button>
 					</div>
 				</td>
 			</tr>
@@ -122,8 +122,8 @@ function my_htmx_transaction_form_callback() {
 
 	ob_start();
 	?>
-	<form class="form formCard" hx-post="/wp-json/htmxa/v1/transactions/" hx-target="#result-display" hx-swap="innerHTML" hx-include="#year-filter">
-		<div class="cardHeader">
+	<form class="form form-card" hx-post="/wp-json/htmxa/v1/transactions/" hx-target="#result-display" hx-swap="innerHTML" hx-include="#year-filter">
+		<div class="card-header">
 			<div>
 				<p class="eyebrow">New Entry</p>
 				<h2>Add a transaction</h2>
@@ -168,7 +168,7 @@ function my_htmx_transaction_form_callback() {
 			<label>Description<br><input type="text" name="description"></label>
 		</p>
 		<p>
-			<button class="primaryButton" type="submit">Save Transaction</button>
+			<button class="primary-button" type="submit">Save Transaction</button>
 		</p>
 	</form>
 	<?php

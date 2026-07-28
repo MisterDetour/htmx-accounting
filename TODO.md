@@ -1,5 +1,6 @@
 # To Dos
 
+- Setup repo
 - Add google font
 - Add transactionCount back
 - Add sidebar back

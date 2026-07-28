@@ -10,41 +10,46 @@ function basic_load_scripts() {
 
 add_action( 'wp_enqueue_scripts', 'basic_load_scripts' );
 
-add_action('rest_api_init', function () {
-	register_rest_route('htmxa/v1', '/transactions/', [
+/**
+ * Create custom endpoints
+ */
+add_action( 'rest_api_init', function () {
+	// Transaction table rows
+	register_rest_route( 'htmxa/v1', '/transactions/', [
 		'methods'             => 'GET',
 		'callback'            => 'my_htmx_posts_callback',
-		'permission_callback' => '__return_true', // Adjust for security if needed
+		'permission_callback' => '__return_true',
 	]);
 
-	register_rest_route('htmxa/v1', '/transactions/', [
+	// Create a new transaction
+	register_rest_route( 'htmxa/v1', '/transactions/', [
 		'methods'             => 'POST',
 		'callback'            => 'my_htmx_create_transaction_callback',
 		'permission_callback' => '__return_true',
 	]);
 
-	register_rest_route('htmxa/v1', '/transactions/form/', [
+	register_rest_route( 'htmxa/v1', '/transactions/form/', [
 		'methods'             => 'GET',
 		'callback'            => 'my_htmx_transaction_form_callback',
 		'permission_callback' => '__return_true',
 	]);
 
-	register_rest_route('htmxa/v1', '/transactions/(?P<id>\d+)/', [
+	register_rest_route( 'htmxa/v1', '/transactions/(?P<id>\d+)/', [
 		'methods'             => 'DELETE',
 		'callback'            => 'my_htmx_delete_transaction_callback',
 		'permission_callback' => '__return_true',
 	]);
 });
 
-add_filter('rest_pre_serve_request', function ($served, $result, $request, $server) {
-	$route = untrailingslashit($request->get_route());
+add_filter( 'rest_pre_serve_request', function ( $served, $result, $request, $server ) {
+	$route = untrailingslashit( $request->get_route() );
 
-	if (0 !== strpos($route, '/htmxa/v1/transactions')) {
+	if ( 0 !== strpos( $route, '/htmxa/v1/transactions' ) ) {
 		return $served;
 	}
 
-	$response = rest_ensure_response($result);
-	header('Content-Type: text/html; charset=' . get_option('blog_charset'));
+	$response = rest_ensure_response( $result );
+	header( 'Content-Type: text/html; charset=' . get_option( 'blog_charset' ) );
 	echo $response->get_data();
 
 	return true;
@@ -80,13 +85,17 @@ function my_htmx_render_transaction_rows( $results, $year ) {
 }
 
 function my_htmx_posts_callback( WP_REST_Request $request ) {
+	$html = my_htmx_get_transactions( absint( $request->get_param( 'year' ) ) );
+	return new WP_REST_Response( $html, 200 );
+}
+
+function my_htmx_get_transactions( $requested_year = false ) {
 	global $wpdb;
 
 	$table_name = $wpdb->prefix . 'htmxa_transactions';
 	$entities_table = $wpdb->prefix . 'htmxa_entities';
 	$categories_table = $wpdb->prefix . 'htmxa_categories';
 
-	$requested_year = absint( $request->get_param( 'year' ) );
 	$current_year = (int) current_time( 'Y' );
 	$year = ( $requested_year >= 2000 && $requested_year <= ( $current_year + 1 ) ) ? $requested_year : $current_year;
 	$year_start = sprintf( '%04d-01-01 00:00:00', $year );
@@ -108,7 +117,7 @@ function my_htmx_posts_callback( WP_REST_Request $request ) {
 
 	$html = my_htmx_render_transaction_rows( $results, $year );
 
-	return new WP_REST_Response($html, 200);
+	return $html;
 }
 
 function my_htmx_transaction_form_callback() {
@@ -279,6 +288,7 @@ function my_htmx_delete_transaction_callback( WP_REST_Request $request ) {
 
 // require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
 // dbDelta($sql);
+
 
 function transaction_type( $type) {
 	if ( $type == 1 ) {

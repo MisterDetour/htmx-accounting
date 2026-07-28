@@ -13,44 +13,6 @@
 
 <body <?php body_class(); ?>>
 
-<?php 
-global $wpdb;
-
-// Define your custom table name with the dynamic prefix
-$table_name = $wpdb->prefix . 'htmxa_transactions';
-$entities_table = $wpdb->prefix . 'htmxa_entities';
-$categories_table = $wpdb->prefix . 'htmxa_categories';
-
-$current_year = (int) current_time( 'Y' );
-$year_start = sprintf( '%04d-01-01 00:00:00', $current_year );
-$next_year_start = sprintf( '%04d-01-01 00:00:00', $current_year + 1 );
-
-// 1. Get multiple rows (returns an array of objects)
-$results = $wpdb->get_results(
-    $wpdb->prepare(
-		"SELECT t.*, e.name AS entity_name, c.name AS category_name
-		FROM $table_name t
-		LEFT JOIN $entities_table e ON t.entity_id = e.id
-		LEFT JOIN $categories_table c ON t.category_id = c.id
-		WHERE t.`date` >= %s AND t.`date` < %s
-		LIMIT %d",
-		$year_start,
-		$next_year_start,
-		100
-    )
-);
-
-// if ( ! empty( $results ) ) {
-//     echo '<ul>';
-//     foreach ( $results as $row ) {
-//         // Use esc_html() to sanitize your database output safely for the browser
-//         echo '<li>' . esc_html( $row->amount ) . ' (' . esc_html( $row->type ) . ')</li>';
-//     }
-//     echo '</ul>';
-// } else {
-//     echo 'No data found.';
-// }
-?>
 	<main class="shell">
 		<section class="app-frame">
 			<header class="top-bar">
@@ -113,22 +75,7 @@ $results = $wpdb->get_results(
 								</tr>
 							</thead>
 							<tbody id="transactions">
-								<?php foreach ( $results as $row ) : ?>
-									<tr>
-										<td><?php echo esc_html( date( 'M j, Y', strtotime( $row->date ) ) ); ?></td>
-										<td class="entity-cell"><?php echo esc_html( ! empty( $row->entity_name ) ? $row->entity_name : $row->entity_id ); ?></td>
-										<td class="category-cell"><?php echo esc_html( ! empty( $row->category_name ) ? $row->category_name : $row->category_id ); ?></td>
-										<td><span class="type-tag type-<?php echo esc_attr( strtolower( transaction_type( $row->type ) ) ); ?>"><?php echo transaction_type( $row->type ); ?></span></td>
-										<td><?php echo esc_html( '$' . number_format_i18n( ((int) $row->amount) / 100, 2 ) ); ?></td>
-										<td><?php echo esc_html( $row->description ); ?></td>
-										<td>
-											<div class="row-actions">
-												<button class="inline-edit-button">Edit</button>
-												<button class="inline-delete-button" type="button" hx-delete="/wp-json/htmxa/v1/transactions/<?php echo esc_attr( $row->id ); ?>/" hx-confirm="Delete this transaction?" hx-target="closest tr" hx-swap="outerHTML">Delete</button>
-											</div>
-										</td>
-									</tr>
-								<?php endforeach; ?>
+								<?php echo my_htmx_get_transactions(); ?>
 							</tbody>
 						</table>
 					</div>

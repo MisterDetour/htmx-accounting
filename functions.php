@@ -1,6 +1,13 @@
 <?php
 
 /**
+ * Include necessary class files
+ */
+require_once get_stylesheet_directory() . '/inc/class-htmxa-transaction-repository.php';
+require_once get_stylesheet_directory() . '/inc/class-htmxa-transaction-renderer.php';
+require_once get_stylesheet_directory() . '/inc/class-htmxa-transaction-routes.php';
+
+/**
  * Load Javascript & CSS files
  */
 function basic_load_scripts() {
@@ -10,10 +17,9 @@ function basic_load_scripts() {
 
 add_action( 'wp_enqueue_scripts', 'basic_load_scripts' );
 
-require_once get_stylesheet_directory() . '/inc/class-htmxa-transaction-repository.php';
-require_once get_stylesheet_directory() . '/inc/class-htmxa-transaction-renderer.php';
-require_once get_stylesheet_directory() . '/inc/class-htmxa-transaction-routes.php';
-
+/**
+ * Instantiate classes and return the transaction routes instance
+ */
 function htmxa_transaction_routes() {
 	static $routes = null;
 
@@ -46,21 +52,6 @@ add_filter( 'rest_pre_serve_request', function ( $served, $result, $request, $se
  */
 function htmxa_get_transactions( $requested_year = false ) {
 	return htmxa_transaction_routes()->render_transactions_html( $requested_year );
-}
-
-/**
- * Return transaction type as a human-readable string
- */
-function transaction_type( $type) {
-	if ( $type == 1 ) {
-		return 'Income';
-	} elseif ( $type == 2 ) {
-		return 'Expense';
-	} elseif ( $type == 3 ) {
-		return 'Tax';
-	} else {
-		return 'Unknown';
-	}
 }
 
 // global $wpdb;

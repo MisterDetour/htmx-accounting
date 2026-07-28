@@ -47,6 +47,22 @@ class Htmxa_Transaction_Repository {
 		return $this->wpdb->get_results( "SELECT id, name FROM {$this->categories_table} ORDER BY name ASC LIMIT 500" );
 	}
 
+	public function get_transaction_by_id( $transaction_id ) {
+		if ( $transaction_id < 1 ) {
+			return null;
+		}
+
+		return $this->wpdb->get_row(
+			$this->wpdb->prepare(
+				"SELECT id, type, entity_id, category_id, amount, `date`, description
+				FROM {$this->transactions_table}
+				WHERE id = %d
+				LIMIT 1",
+				$transaction_id
+			)
+		);
+	}
+
 	public function create_transaction( $data ) {
 		return $this->wpdb->insert(
 			$this->transactions_table,
@@ -59,6 +75,27 @@ class Htmxa_Transaction_Repository {
 				'description' => $data['description'],
 			),
 			array( '%d', '%s', '%d', '%d', '%d', '%s' )
+		);
+	}
+
+	public function update_transaction( $transaction_id, $data ) {
+		if ( $transaction_id < 1 ) {
+			return false;
+		}
+
+		return $this->wpdb->update(
+			$this->transactions_table,
+			array(
+				'type'        => $data['type'],
+				'date'        => $data['date'] . ' 00:00:00',
+				'entity_id'   => $data['entity_id'],
+				'category_id' => $data['category_id'],
+				'amount'      => $data['amount_cents'],
+				'description' => $data['description'],
+			),
+			array( 'id' => $transaction_id ),
+			array( '%d', '%s', '%d', '%d', '%d', '%s' ),
+			array( '%d' )
 		);
 	}
 

@@ -17,12 +17,13 @@ class Htmxa_Transaction_Renderer {
 		);
 	}
 
-	public function render_transaction_form( $entities, $categories ) {
+	public function render_transaction_form( $entities, $categories, $transaction = null ) {
 		return $this->render_view(
 			'transaction-form.php',
 			array(
 				'entities'   => $entities,
 				'categories' => $categories,
+				'transaction'=> $transaction,
 			)
 		);
 	}

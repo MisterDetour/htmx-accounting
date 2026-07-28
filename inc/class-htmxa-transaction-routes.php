@@ -58,15 +58,43 @@ class Htmxa_Transaction_Routes {
 	public function transaction_form_callback() {
 		$entities = $this->repository->get_entities();
 		$categories = $this->repository->get_categories();
+		$transaction_id = absint( isset( $_GET['id'] ) ? wp_unslash( $_GET['id'] ) : 0 );
+		$transaction = null;
 
-		return new WP_REST_Response( $this->renderer->render_transaction_form( $entities, $categories ), 200 );
+		if ( $transaction_id > 0 ) {
+			$transaction = $this->repository->get_transaction_by_id( $transaction_id );
+
+			if ( ! $transaction ) {
+				return new WP_REST_Response( '<p>Transaction not found.</p>', 404 );
+			}
+		}
+
+		return new WP_REST_Response( $this->renderer->render_transaction_form( $entities, $categories, $transaction ), 200 );
 	}
 
 	public function create_transaction_callback( WP_REST_Request $request ) {
+		$transaction_id = absint( $request->get_param( 'transaction_id' ) );
 		$data = $this->build_transaction_payload( $request );
 
 		if ( ! $this->is_valid_transaction_payload( $data ) ) {
 			return new WP_REST_Response( '<p>Could not save transaction. Please check all fields.</p>', 400 );
+		}
+
+		if ( $transaction_id > 0 ) {
+			$updated = $this->repository->update_transaction( $transaction_id, $data );
+
+			if ( false === $updated ) {
+				return new WP_REST_Response( '<p>Database error while updating transaction.</p>', 500 );
+			}
+
+			if ( 0 === $updated ) {
+				return new WP_REST_Response( '<p>Transaction not found.</p>', 404 );
+			}
+
+			$response = new WP_REST_Response( '<p>Transaction updated.</p>', 200 );
+			$response->header( 'HX-Trigger', 'refresh-transactions' );
+
+			return $response;
 		}
 
 		$inserted = $this->repository->create_transaction( $data );

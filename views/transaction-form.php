@@ -19,6 +19,7 @@ $description_value = $is_edit ? (string) $transaction->description : '';
 			<p class="eyebrow"><?php echo esc_html( $form_eyebrow ); ?></p>
 			<h2><?php echo esc_html( $form_title ); ?></h2>
 		</div>
+		<button class="ghost-button" type="button" hx-get="/wp-json/htmxa/v1/transaction/form/?close=1" hx-target="#transaction-form" hx-swap="innerHTML" aria-label="Close transaction form">Close</button>
 	</div>
 	<?php if ( $is_edit ) : ?>
 		<input type="hidden" name="transaction_id" value="<?php echo esc_attr( $transaction->id ); ?>">

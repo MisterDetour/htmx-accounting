@@ -56,6 +56,10 @@ class Htmxa_Transaction_Routes {
 	}
 
 	public function transaction_form_callback() {
+		if ( ! empty( $_GET['close'] ) ) {
+			return new WP_REST_Response( '', 200 );
+		}
+
 		$entities = $this->repository->get_entities();
 		$categories = $this->repository->get_categories();
 		$transaction_id = absint( isset( $_GET['id'] ) ? wp_unslash( $_GET['id'] ) : 0 );

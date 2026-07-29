@@ -152,11 +152,11 @@ body {
 	border-color: rgba(140, 184, 255, 0.28);
 }
 
-/* .content-grid {
+.content-grid {
 	display: grid;
 	grid-template-columns: minmax(0, 2.4fr) minmax(320px, 0.95fr);
 	gap: 22px;
-} */
+}
 
 .table-section,
 .form-card,
@@ -345,8 +345,9 @@ body {
 }
 
 .sidebar {
-	display: grid;
+	display: flex;
 	gap: 22px;
+	flex-direction: column;
 }
 
 .form-card,

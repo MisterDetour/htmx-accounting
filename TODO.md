@@ -1,12 +1,11 @@
 # To Dos
 
-- Add close button to transaction form
+- Add sidebar back
 - Format money when typing in amount field
 - Ability to add new entity & category
 - New transaction should be added without page load
 - Only show entities for current transaction type in new form
 - Add transactionCount back
-- Add sidebar back
 - Add yearly expenses summary
 - Add transactions pagination
 - Add login functionality

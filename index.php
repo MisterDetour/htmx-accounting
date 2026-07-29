@@ -25,30 +25,24 @@
 				<!-- <button class="secondary-button">Logout</button> -->
 			</header>
 
-			<?php
-			$totals = htmxa_get_totals();
-			$income = isset( $totals['income'] ) ? (int) $totals['income'] : 0;
-			$expense = isset( $totals['expense'] ) ? (int) $totals['expense'] : 0;
-			$tax = isset( $totals['tax'] ) ? (int) $totals['tax'] : 0;
-			$profit = $income - $expense;
-			?>
+			<?php $totals = htmxa_get_totals(); ?>
 
 			<section class="metrics">
 				<article class="metric-card metric-income">
 					<p>Income</p>
-					<strong><?php echo esc_html( htmxa_format_currency( $income ) ); ?></strong>
+					<strong><?php echo esc_html( htmxa_format_currency( $totals[ 'income' ] ) ); ?></strong>
 				</article>
 				<article class="metric-card metric-expense">
 					<p>Expenses</p>
-					<strong><?php echo esc_html( htmxa_format_currency( $expense ) ); ?></strong>
+					<strong><?php echo esc_html( htmxa_format_currency( $totals[ 'expense' ] ) ); ?></strong>
 				</article>
 				<article class="metric-card metric-profit">
 					<p>Profit</p>
-					<strong><?php echo esc_html( htmxa_format_currency( $profit ) ); ?></strong>
+					<strong><?php echo esc_html( htmxa_format_currency( $totals[ 'profit' ] ) ); ?></strong>
 				</article>
 				<article class="metric-card metric-tax">
 					<p>Taxes</p>
-					<strong><?php echo esc_html( htmxa_format_currency( $tax ) ); ?></strong>
+					<strong><?php echo esc_html( htmxa_format_currency( $totals[ 'tax' ] ) ); ?></strong>
 				</article>
 			</section>
 

@@ -1,6 +1,6 @@
 # To Dos
 
-- Copy edit/delete styles including hover bg
+- Copy edit/delete styles including hover bg - also go over all colors
 - Format money when typing in amount field
 - New transaction should be added without page load
 - Only show entities for current transaction type in new form

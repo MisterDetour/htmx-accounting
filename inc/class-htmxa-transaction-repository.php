@@ -73,20 +73,22 @@ class Htmxa_Transaction_Repository {
 		);
 
 		foreach ( $results as $row ) {
-			$amount = (int) $row->total_amount;
+			$amount = ( int ) $row->total_amount;
 
-			switch ( (int) $row->type ) {
+			switch ( ( int ) $row->type ) {
 				case 1:
-					$totals['income'] = $amount;
+					$totals[ 'income' ] = $amount;
 					break;
 				case 2:
-					$totals['expense'] = $amount;
+					$totals[ 'expense' ] = $amount;
 					break;
 				case 3:
-					$totals['tax'] = $amount;
+					$totals[ 'tax' ] = $amount;
 					break;
 			}
 		}
+
+		$totals[ 'profit' ] = $totals[ 'income' ] - $totals[ 'expense' ] ;
 
 		return $totals;
 	}
@@ -111,12 +113,12 @@ class Htmxa_Transaction_Repository {
 		return $this->wpdb->insert(
 			$this->transactions_table,
 			array(
-				'type'        => $data['type'],
-				'date'        => $data['date'] . ' 00:00:00',
-				'entity_id'   => $data['entity_id'],
-				'category_id' => $data['category_id'],
-				'amount'      => $data['amount_cents'],
-				'description' => $data['description'],
+				'type'        => $data[ 'type' ],
+				'date'        => $data[ 'date' ] . ' 00:00:00',
+				'entity_id'   => $data[ 'entity_id' ],
+				'category_id' => $data[ 'category_id' ],
+				'amount'      => $data[ 'amount_cents'] ,
+				'description' => $data[ 'description' ],
 			),
 			array( '%d', '%s', '%d', '%d', '%d', '%s' )
 		);

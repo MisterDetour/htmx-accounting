@@ -1,7 +1,8 @@
 # To Dos
 
-- Copy edit/delete styles including hover bg - also go over all colors
+- Push select element arrows left
 - Format money when typing in amount field
+- Ability to add new entity & category
 - New transaction should be added without page load
 - Only show entities for current transaction type in new form
 - Add transactionCount back

@@ -19,7 +19,7 @@ Description: A accounting app built with htmx
 	--red: #ff8e85;
 	--blue: #8cb8ff;
 	--radius-lg: 26px;
-	--radius-md: 18px;
+	--radius-md: 10px;
 	--shadow: 0 28px 80px rgba(0, 0, 0, 0.38);
 }
 
@@ -69,6 +69,7 @@ body {
 .ghost-button,
 .inline-edit-button,
 .inline-delete-button {
+	appearance: none;
 	border: 1px solid transparent;
 	border-radius: 999px;
 	cursor: pointer;
@@ -80,19 +81,16 @@ body {
 		color 140ms ease;
 }
 
-.primary-button:hover,
-.secondary-button:hover,
-.ghost-button:hover,
-.inline-edit-button:hover,
-.inline-delete-button:hover {
-	transform: translateY(-1px);
-}
-
 .primary-button {
 	background: linear-gradient(135deg, #ffd676 0%, #f2b841 100%);
 	color: #2a1d10;
 	padding: 12px 18px;
 	font-weight: 700;
+}
+
+.primary-button:hover {
+	background: #c8553d;
+	color: #fff;
 }
 
 .secondary-button,
@@ -115,7 +113,7 @@ body {
 }
 
 .metric-card {
-	padding: 20px 22px;
+	padding: 10px 20px;
 	border-radius: var(--radius-md);
 	border: 1px solid var(--line);
 	background: linear-gradient(
@@ -129,13 +127,13 @@ body {
 .metric-card p {
 	margin: 0 0 8px;
 	color: var(--muted);
-	font-size: 0.8rem;
+	font-size: 0.7rem;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
 }
 
 .metric-card strong {
-	font-size: clamp(1.3rem, 1.9vw, 2rem);
+	font-size: 1rem;
 }
 
 .metric-income {
@@ -326,15 +324,28 @@ body {
 .inline-delete-button {
 	background: transparent;
 	padding: 0;
-	font-size: 0.86rem;
+	font-size: 0.75rem;
+	border-radius: 0.125rem;
+	padding: 0.25rem 0.5rem;
+	line-height: inherit;
 }
 
 .inline-edit-button {
-	color: #8cb8ff;
+	color: var(--blue);
+}
+
+.inline-edit-button:hover {
+	background-color: #3182ce;
+	color: #fff;
 }
 
 .inline-delete-button {
-	color: #ff8e85;
+	color: var(--red);
+}
+
+.inline-delete-button:hover {
+	background-color: #e53e3e;
+	color: #fff;
 }
 
 .sidebar {
@@ -470,6 +481,10 @@ body {
 	max-width: 640px;
 	margin: 12vh auto 0;
 	padding: 32px;
+}
+
+input[type="date"] {
+	color-scheme: dark;
 }
 
 @media (max-width: 1180px) {

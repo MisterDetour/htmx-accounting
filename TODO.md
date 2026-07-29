@@ -1,6 +1,6 @@
 # To Dos
 
-- Push select element arrows left
+- Add close button to transaction form
 - Format money when typing in amount field
 - Ability to add new entity & category
 - New transaction should be added without page load

@@ -25,6 +25,8 @@
 				<!-- <button class="secondary-button">Logout</button> -->
 			</header>
 
+			<div id="transaction-form"></div>
+
 			<?php $totals = htmxa_get_totals(); ?>
 
 			<section class="metrics">
@@ -65,8 +67,6 @@
 							</label>
 						</div>
 					</div>
-
-					<div id="transaction-form"></div>
 
 					<div class="table-wrap">
 						<table class="table">

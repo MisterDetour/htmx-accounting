@@ -25,24 +25,32 @@
 				<!-- <button class="secondary-button">Logout</button> -->
 			</header>
 
-			<!-- <section class="metrics">
+			<?php
+			$totals = htmxa_get_totals();
+			$income = isset( $totals['income'] ) ? (int) $totals['income'] : 0;
+			$expense = isset( $totals['expense'] ) ? (int) $totals['expense'] : 0;
+			$tax = isset( $totals['tax'] ) ? (int) $totals['tax'] : 0;
+			$profit = $income - $expense;
+			?>
+
+			<section class="metrics">
 				<article class="metric-card metric-income">
 					<p>Income</p>
-					<strong>$23,742.50</strong>
+					<strong><?php echo esc_html( htmxa_format_currency( $income ) ); ?></strong>
 				</article>
 				<article class="metric-card metric-expense">
 					<p>Expenses</p>
-					<strong>$216.18</strong>
+					<strong><?php echo esc_html( htmxa_format_currency( $expense ) ); ?></strong>
 				</article>
 				<article class="metric-card metric-profit">
 					<p>Profit</p>
-					<strong>$13,266.32</strong>
+					<strong><?php echo esc_html( htmxa_format_currency( $profit ) ); ?></strong>
 				</article>
 				<article class="metric-card metric-tax">
 					<p>Taxes</p>
-					<strong>$10,260.00</strong>
+					<strong><?php echo esc_html( htmxa_format_currency( $tax ) ); ?></strong>
 				</article>
-			</section> -->
+			</section>
 
 			<section class="content-grid">
 				<div class="table-section">

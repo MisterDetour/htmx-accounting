@@ -25,7 +25,8 @@ class Htmxa_Transaction_Repository {
 				FROM {$this->transactions_table} t
 				LEFT JOIN {$this->entities_table} e ON t.entity_id = e.id
 				LEFT JOIN {$this->categories_table} c ON t.category_id = c.id
-				WHERE t.`date` >= %s AND t.`date` < %s
+				WHERE t.`date` >= %s AND t.`date` < %s 
+				ORDER BY t.`date` DESC
 				LIMIT %d",
 				$year_start,
 				$next_year_start,
@@ -45,6 +46,49 @@ class Htmxa_Transaction_Repository {
 
 	public function get_categories() {
 		return $this->wpdb->get_results( "SELECT id, name FROM {$this->categories_table} ORDER BY name ASC LIMIT 500" );
+	}
+
+	public function get_totals( $requested_year = false ) {
+		$current_year = (int) current_time( 'Y' );
+		$year = ( $requested_year >= 2000 && $requested_year <= ( $current_year + 1 ) ) ? (int) $requested_year : $current_year;
+		$year_start = sprintf( '%04d-01-01 00:00:00', $year );
+		$next_year_start = sprintf( '%04d-01-01 00:00:00', $year + 1 );
+
+		$results = $this->wpdb->get_results(
+			$this->wpdb->prepare(
+				"SELECT type, SUM(amount) AS total_amount
+				FROM {$this->transactions_table}
+				WHERE `date` >= %s AND `date` < %s
+				GROUP BY type
+				ORDER BY type ASC",
+				$year_start,
+				$next_year_start
+			)
+		);
+
+		$totals = array(
+			'income'  => 0,
+			'expense' => 0,
+			'tax'     => 0,
+		);
+
+		foreach ( $results as $row ) {
+			$amount = (int) $row->total_amount;
+
+			switch ( (int) $row->type ) {
+				case 1:
+					$totals['income'] = $amount;
+					break;
+				case 2:
+					$totals['expense'] = $amount;
+					break;
+				case 3:
+					$totals['tax'] = $amount;
+					break;
+			}
+		}
+
+		return $totals;
 	}
 
 	public function get_transaction_by_id( $transaction_id ) {

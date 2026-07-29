@@ -48,8 +48,29 @@ add_filter( 'rest_pre_serve_request', function ( $served, $result, $request, $se
 }, 10, 4 );
 
 /**
- * Backward-compatible helper for index.php rendering.
+ * Get transactions
  */
 function htmxa_get_transactions( $requested_year = false ) {
 	return htmxa_transaction_routes()->render_transactions_html( $requested_year );
+}
+
+/**
+ * Get transaction totals
+ */
+function htmxa_get_totals( $requested_year = false ) {
+	static $repository = null;
+
+	if ( null === $repository ) {
+		global $wpdb;
+		$repository = new Htmxa_Transaction_Repository( $wpdb );
+	}
+
+	return $repository->get_totals( $requested_year );
+}
+
+/**
+ * Format currency from cents to dollars
+ */
+function htmxa_format_currency( $amount_cents ) {
+	return '$' . number_format( (float) $amount_cents / 100, 2, '.', ',' );
 }

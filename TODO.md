@@ -1,6 +1,9 @@
 # To Dos
 
+- Copy edit/delete styles including hover bg
+- Format money when typing in amount field
 - New transaction should be added without page load
+- Only show entities for current transaction type in new form
 - Add transactionCount back
 - Add sidebar back
 - Add yearly expenses summary

@@ -15,7 +15,7 @@ if ( empty( $results ) ) : ?>
 			<td><?php echo esc_html( $row->description ); ?></td>
 			<td>
 				<div class="row-actions">
-					<button class="inline-edit-button" type="button" hx-get="/wp-json/htmxa/v1/transaction/form/?id=<?php echo esc_attr( $row->id ); ?>" hx-target="#result-display" hx-swap="innerHTML">Edit</button>
+					<button class="inline-edit-button" type="button" hx-get="/wp-json/htmxa/v1/transaction/form/?id=<?php echo esc_attr( $row->id ); ?>" hx-target="#transaction-form" hx-swap="innerHTML">Edit</button>
 					<button class="inline-delete-button" type="button" hx-delete="/wp-json/htmxa/v1/transaction/<?php echo esc_attr( $row->id ); ?>/" hx-confirm="Delete this transaction?" hx-target="closest tr" hx-swap="outerHTML">Delete</button>
 				</div>
 			</td>

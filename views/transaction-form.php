@@ -13,7 +13,7 @@ $category_id_value = $is_edit ? (int) $transaction->category_id : 0;
 $amount_value = $is_edit ? number_format( ((int) $transaction->amount) / 100, 2, '.', '' ) : '';
 $description_value = $is_edit ? (string) $transaction->description : '';
 ?>
-<form class="form form-card" hx-post="/wp-json/htmxa/v1/transaction/" hx-target="#result-display" hx-swap="innerHTML" hx-include="#year-filter">
+<form class="form form-card" hx-post="/wp-json/htmxa/v1/transaction/" hx-target="#transaction-form" hx-swap="innerHTML" hx-include="#year-filter">
 	<div class="card-header">
 		<div>
 			<p class="eyebrow"><?php echo esc_html( $form_eyebrow ); ?></p>

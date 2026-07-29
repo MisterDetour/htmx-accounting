@@ -90,50 +90,52 @@
 
 				<aside class="sidebar">
 					<section class="form-card">
-					<div class="card-header">
-						<div>
-							<p class="eyebrow">New Entry</p>
-							<h2>Add a transaction</h2>
+						<div class="card-header">
+							<div>
+								<p class="eyebrow">New Entry</p>
+								<h2>Add a transaction</h2>
+							</div>
+							<button class="ghost-button" hx-get="/wp-json/htmxa/v1/transaction/form/" hx-target="#transaction-form-sidebar" hx-swap="innerHTML">Show</button>
 						</div>
-						<button class="ghost-button">Show</button>
-					</div>
-					<p class="collapsed-copy">
-						Open the form to add invoices, vendor bills, or tax payments.
-					</p>
-				</section>
+						<p class="collapsed-copy">
+							Open the form to add invoices, vendor bills, or tax payments.
+						</p>
+						<div id="transaction-form-sidebar"></div>
+					</section>
 
-				<section class="summary-card">
-					<div class="card-header">
-						<div>
-							<p class="eyebrow">Yearly Snapshot</p>
-							<h2>2026 expense summary</h2>
+					<section class="summary-card">
+						<div class="card-header">
+							<div>
+								<p class="eyebrow">Yearly Snapshot</p>
+								<h2>2026 expense summary</h2>
+							</div>
 						</div>
-					</div>
 
-					<div class="list-block">
-						<h3>Entities</h3>
-						<ul>
-							<li><span>Red Krypton</span><strong>$21,710.00</strong></li>
-							<li><span>28 Media</span><strong>$1,040.00</strong></li>
-							<li><span>JMG</span><strong>$555.00</strong></li>
-							<li><span>UVW: Kaizen Ventures</span><strong>$160.00</strong></li>
-							<li><span>Root Down</span><strong>$157.50</strong></li>
-							<li><span>Lancs</span><strong>$120.00</strong></li>
-						</ul>
-					</div>
+						<div class="list-block">
+							<h3>Entities</h3>
+							<ul>
+								<?php foreach ( htmxa_get_expense_totals_by_entity() as $entity ) : ?>
+									<li>
+										<span class="text"><?php echo esc_html( $entity->name ); ?></span>
+										<span><?php echo esc_html( htmxa_format_currency( $entity->total_amount ) ); ?></span>
+									</li>
+								<?php endforeach; ?>
+							</ul>
+						</div>
 
-					<div class="list-block">
-						<h3>Categories</h3>
-						<ul>
-							<li><span>Web Development</span><strong>$23,742.50</strong></li>
-							<li><span>Federal Tax</span><strong>$6,120.00</strong></li>
-							<li><span>State Tax</span><strong>$4,140.00</strong></li>
-							<li><span>Infrastructure</span><strong>$132.18</strong></li>
-							<li><span>Software</span><strong>$84.00</strong></li>
-						</ul>
-					</div>
-				</section>
-			</aside>
+						<div class="list-block">
+							<h3>Categories</h3>
+							<ul>
+								<?php foreach ( htmxa_get_expense_totals_by_category() as $category ) : ?>
+									<li>
+										<span class="text"><?php echo esc_html( $category->name ); ?></span>
+										<span><?php echo esc_html( htmxa_format_currency( $category->total_amount ) ); ?></span>
+									</li>
+								<?php endforeach; ?>
+							</ul>
+						</div>
+					</section>
+				</aside>
 			</section>
 		</section>
 	</main>

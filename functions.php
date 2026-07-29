@@ -69,6 +69,34 @@ function htmxa_get_totals( $requested_year = false ) {
 }
 
 /**
+ * Get expense totals by entity
+ */
+function htmxa_get_expense_totals_by_entity( $requested_year = false ) {
+	static $repository = null;
+
+	if ( null === $repository ) {
+		global $wpdb;
+		$repository = new Htmxa_Transaction_Repository( $wpdb );
+	}
+
+	return $repository->get_expense_totals_by_entity( $requested_year );
+}
+
+/**
+ * Get expense totals by category
+ */
+function htmxa_get_expense_totals_by_category( $requested_year = false ) {
+	static $repository = null;
+
+	if ( null === $repository ) {
+		global $wpdb;
+		$repository = new Htmxa_Transaction_Repository( $wpdb );
+	}
+
+	return $repository->get_expense_totals_by_category( $requested_year );
+}
+
+/**
  * Format currency from cents to dollars
  */
 function htmxa_format_currency( $amount_cents ) {

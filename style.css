@@ -74,6 +74,7 @@ body {
 	border-radius: 999px;
 	cursor: pointer;
 	font: inherit;
+	text-decoration: none;
 	transition:
 		transform 140ms ease,
 		border-color 140ms ease,

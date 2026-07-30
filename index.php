@@ -22,7 +22,7 @@
 		<section class="app-frame">
 			<header class="top-bar">
 				<button class="primary-button" type="button" hx-get="/wp-json/htmxa/v1/transaction/form/" hx-target="#transaction-form" hx-swap="innerHTML">+ Add Transaction</button>
-				<!-- <button class="secondary-button">Logout</button> -->
+				<a href="<?php echo wp_logout_url(); ?>" class="secondary-button">Logout</a>
 			</header>
 
 			<div id="transaction-form" class="form-full"></div>

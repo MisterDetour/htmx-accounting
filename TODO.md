@@ -1,6 +1,5 @@
 # To Dos
 
-- Need to pull from database to build the year dropdown
 - Ability to add new entity & category in form or admin page
 - New transaction should be added without page load
 - Only show entities for current transaction type in new form

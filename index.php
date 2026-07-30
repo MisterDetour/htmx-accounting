@@ -27,7 +27,11 @@
 
 			<div id="transaction-form" class="form-full"></div>
 
-			<?php $totals = htmxa_get_totals(); ?>
+			<?php
+			$transaction_years = htmxa_get_transaction_years();
+			$selected_year = (int) current_time( 'Y' );
+			$totals = htmxa_get_totals( $selected_year );
+			?>
 
 			<section class="metrics">
 				<article class="metric-card metric-income">
@@ -61,8 +65,9 @@
 							<label class="year-filter" for="year-filter">
 								<span>Year</span>
 								<select id="year-filter" name="year" hx-get="/wp-json/htmxa/v1/transactions/" hx-trigger="change, refresh-transactions from:body" hx-target="#transactions" hx-swap="innerHTML">
-									<option value="2026" selected>2026</option>
-									<option value="2025">2025</option>
+									<?php foreach ( $transaction_years as $year_option ) : ?>
+										<option value="<?php echo esc_attr( $year_option ); ?>" <?php selected( $selected_year, (int) $year_option ); ?>><?php echo esc_html( $year_option ); ?></option>
+									<?php endforeach; ?>
 								</select>
 							</label>
 						</div>
@@ -82,7 +87,7 @@
 								</tr>
 							</thead>
 							<tbody id="transactions">
-								<?php echo htmxa_get_transactions(); ?>
+								<?php echo htmxa_get_transactions( $selected_year ); ?>
 							</tbody>
 						</table>
 					</div>
@@ -110,14 +115,14 @@
 						<div class="card-header">
 							<div>
 								<p class="eyebrow">Yearly Snapshot</p>
-								<h2><?php echo date( 'Y' ); ?> income summary</h2>
+								<h2><?php echo esc_html( $selected_year ); ?> income summary</h2>
 							</div>
 						</div>
 
 						<div class="list-block">
 							<h3>Entities</h3>
 							<ul>
-								<?php foreach ( htmxa_get_income_totals_by_entity() as $entity ) : ?>
+								<?php foreach ( htmxa_get_income_totals_by_entity( $selected_year ) as $entity ) : ?>
 									<li>
 										<span class="text"><?php echo esc_html( $entity->name ); ?></span>
 										<span><?php echo esc_html( htmxa_format_currency( $entity->total_amount ) ); ?></span>
@@ -129,7 +134,7 @@
 						<div class="list-block">
 							<h3>Categories</h3>
 							<ul>
-								<?php foreach ( htmxa_get_income_totals_by_category() as $category ) : ?>
+								<?php foreach ( htmxa_get_income_totals_by_category( $selected_year ) as $category ) : ?>
 									<li>
 										<span class="text"><?php echo esc_html( $category->name ); ?></span>
 										<span><?php echo esc_html( htmxa_format_currency( $category->total_amount ) ); ?></span>
@@ -143,14 +148,14 @@
 						<div class="card-header">
 							<div>
 								<p class="eyebrow">Yearly Snapshot</p>
-								<h2><?php echo date( 'Y' ); ?> expense summary</h2>
+								<h2><?php echo esc_html( $selected_year ); ?> expense summary</h2>
 							</div>
 						</div>
 
 						<div class="list-block">
 							<h3>Entities</h3>
 							<ul>
-								<?php foreach ( htmxa_get_expense_totals_by_entity() as $entity ) : ?>
+								<?php foreach ( htmxa_get_expense_totals_by_entity( $selected_year ) as $entity ) : ?>
 									<li>
 										<span class="text"><?php echo esc_html( $entity->name ); ?></span>
 										<span><?php echo esc_html( htmxa_format_currency( $entity->total_amount ) ); ?></span>
@@ -162,7 +167,7 @@
 						<div class="list-block">
 							<h3>Categories</h3>
 							<ul>
-								<?php foreach ( htmxa_get_expense_totals_by_category() as $category ) : ?>
+								<?php foreach ( htmxa_get_expense_totals_by_category( $selected_year ) as $category ) : ?>
 									<li>
 										<span class="text"><?php echo esc_html( $category->name ); ?></span>
 										<span><?php echo esc_html( htmxa_format_currency( $category->total_amount ) ); ?></span>

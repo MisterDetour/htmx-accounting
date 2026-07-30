@@ -69,6 +69,20 @@ function htmxa_get_totals( $requested_year = false ) {
 }
 
 /**
+ * Get years that contain transactions
+ */
+function htmxa_get_transaction_years() {
+	static $repository = null;
+
+	if ( null === $repository ) {
+		global $wpdb;
+		$repository = new Htmxa_Transaction_Repository( $wpdb );
+	}
+
+	return $repository->get_transaction_years();
+}
+
+/**
  * Get expense totals by entity
  */
 function htmxa_get_expense_totals_by_entity( $requested_year = false ) {

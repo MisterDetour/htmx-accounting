@@ -40,6 +40,28 @@ class Htmxa_Transaction_Repository {
 		);
 	}
 
+	public function get_transaction_years() {
+		$rows = $this->wpdb->get_results(
+			"SELECT DISTINCT YEAR(`date`) AS transaction_year
+			FROM {$this->transactions_table}
+			WHERE `date` IS NOT NULL
+			ORDER BY transaction_year DESC"
+		);
+
+		$years = array();
+
+		foreach ( $rows as $row ) {
+			$year = (int) $row->transaction_year;
+			$years[] = $year;
+		}
+
+		if ( empty( $years ) ) {
+			$years[] = (int) current_time( 'Y' );
+		}
+
+		return $years;
+	}
+
 	public function get_entities() {
 		return $this->wpdb->get_results( "SELECT id, name FROM {$this->entities_table} ORDER BY name ASC LIMIT 500" );
 	}

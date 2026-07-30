@@ -255,6 +255,11 @@ body {
 	margin: 0;
 }
 
+.form-full .form-header {
+	display: flex;
+	justify-content: space-between;
+}
+
 .table-wrap {
 	overflow: auto;
 	border-radius: 20px;
@@ -366,7 +371,7 @@ body {
 	box-shadow: none;
 }
 
-.sidebar .form-card .form .card-header {
+.sidebar .form-card .form .form-header {
 	display: none;
 }
 
@@ -524,6 +529,10 @@ body {
 
 input[type="date"] {
 	color-scheme: dark;
+}
+
+.hidden {
+	display: none;
 }
 
 @media (max-width: 1180px) {

@@ -25,7 +25,7 @@
 				<!-- <button class="secondary-button">Logout</button> -->
 			</header>
 
-			<div id="transaction-form"></div>
+			<div id="transaction-form" class="form-full"></div>
 
 			<?php $totals = htmxa_get_totals(); ?>
 
@@ -91,11 +91,14 @@
 				<aside class="sidebar">
 					<section class="form-card">
 						<div class="card-header">
-							<div>
+							<div class="card-header-content">
 								<p class="eyebrow">New Entry</p>
 								<h2>Add a transaction</h2>
 							</div>
-							<button class="ghost-button" hx-get="/wp-json/htmxa/v1/transaction/form/" hx-target="#transaction-form-sidebar" hx-swap="innerHTML">Show</button>
+							<div class="card-header-actions">
+								<button class="ghost-button button-show" hx-get="/wp-json/htmxa/v1/transaction/form/" hx-target="#transaction-form-sidebar" hx-swap="innerHTML" hx-on:click="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">Show</button>
+								<button class="ghost-button button-hide hidden" type="button" hx-get="/wp-json/htmxa/v1/transaction/form/?close=1" hx-target="#transaction-form-sidebar" hx-swap="innerHTML" hx-on:click="this.classList.add('hidden'); this.previousElementSibling.classList.remove('hidden');">Hide</button>
+							</div>
 						</div>
 						<p class="collapsed-copy">
 							Open the form to add invoices, vendor bills, or tax payments.
@@ -107,7 +110,7 @@
 						<div class="card-header">
 							<div>
 								<p class="eyebrow">Yearly Snapshot</p>
-								<h2>2026 income summary</h2>
+								<h2><?php echo date( 'Y' ); ?> income summary</h2>
 							</div>
 						</div>
 
@@ -140,7 +143,7 @@
 						<div class="card-header">
 							<div>
 								<p class="eyebrow">Yearly Snapshot</p>
-								<h2>2026 expense summary</h2>
+								<h2><?php echo date( 'Y' ); ?> expense summary</h2>
 							</div>
 						</div>
 

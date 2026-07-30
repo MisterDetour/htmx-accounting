@@ -16,12 +16,14 @@ $amount_value = $is_edit ? number_format( ((int) $transaction->amount) / 100, 2,
 $description_value = $is_edit ? (string) $transaction->description : '';
 ?>
 <form class="form form-card transaction-form" hx-post="/wp-json/htmxa/v1/transaction/" hx-target="#transaction-form" hx-swap="innerHTML" hx-include="#year-filter">
-	<div class="card-header">
-		<div>
+	<div class="form-header">
+		<div class="form-header-content">
 			<p class="eyebrow"><?php echo esc_html( $form_eyebrow ); ?></p>
 			<h2><?php echo esc_html( $form_title ); ?></h2>
 		</div>
-		<button class="ghost-button" type="button" hx-get="/wp-json/htmxa/v1/transaction/form/?close=1" hx-target="#transaction-form" hx-swap="innerHTML" aria-label="Close transaction form">Close</button>
+		<div class="form-header-actions">
+			<button class="ghost-button" type="button" hx-get="/wp-json/htmxa/v1/transaction/form/?close=1" hx-target="#transaction-form" hx-swap="innerHTML" aria-label="Close transaction form">Close</button>
+		</div>
 	</div>
 	<?php if ( $is_edit ) : ?>
 		<input type="hidden" name="transaction_id" value="<?php echo esc_attr( $transaction->id ); ?>">

@@ -17,8 +17,9 @@
 </head>
 
 <body <?php body_class(); ?>>
+	<?php $rest_nonce = wp_create_nonce( 'wp_rest' ); ?>
 
-	<main class="shell">
+	<main class="shell" hx-headers='{"X-WP-Nonce":"<?php echo esc_attr( $rest_nonce ); ?>"}'>
 		<section class="app-frame">
 			<header class="top-bar">
 				<button class="primary-button" type="button" hx-get="/wp-json/htmxa/v1/transaction/form/" hx-target="#transaction-form" hx-swap="innerHTML">+ Add Transaction</button>

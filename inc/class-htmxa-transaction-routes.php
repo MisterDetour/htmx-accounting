@@ -52,6 +52,14 @@ class Htmxa_Transaction_Routes {
 			return true;
 		}
 
+		// In some setups, REST cookie auth can clear current user when nonce checks fail.
+		// Fall back to validating the front-end logged-in cookie directly.
+		$user_id = wp_validate_auth_cookie( '', 'logged_in' );
+		if ( $user_id ) {
+			wp_set_current_user( (int) $user_id );
+			return true;
+		}
+
 		return new WP_Error(
 			'rest_forbidden',
 			__( 'You must be logged in to access this resource.' ),

@@ -13,6 +13,10 @@ require_once get_stylesheet_directory() . '/inc/class-htmxa-transaction-routes.p
 function basic_load_scripts() {
 	wp_enqueue_style( 'style', get_stylesheet_directory_uri() . '/style.css' );
 	wp_enqueue_script( 'htmx', get_stylesheet_directory_uri() . '/htmx.min.js', array(), false, true );
+
+	$rest_nonce = wp_create_nonce( 'wp_rest' );
+	$htmx_nonce_script = 'document.body.addEventListener("htmx:configRequest", function(event) { event.detail.headers["X-WP-Nonce"] = ' . wp_json_encode( $rest_nonce ) . '; });';
+	wp_add_inline_script( 'htmx', $htmx_nonce_script, 'after' );
 }
 
 add_action( 'wp_enqueue_scripts', 'basic_load_scripts' );

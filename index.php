@@ -107,6 +107,39 @@
 						<div class="card-header">
 							<div>
 								<p class="eyebrow">Yearly Snapshot</p>
+								<h2>2026 income summary</h2>
+							</div>
+						</div>
+
+						<div class="list-block">
+							<h3>Entities</h3>
+							<ul>
+								<?php foreach ( htmxa_get_income_totals_by_entity() as $entity ) : ?>
+									<li>
+										<span class="text"><?php echo esc_html( $entity->name ); ?></span>
+										<span><?php echo esc_html( htmxa_format_currency( $entity->total_amount ) ); ?></span>
+									</li>
+								<?php endforeach; ?>
+							</ul>
+						</div>
+
+						<div class="list-block">
+							<h3>Categories</h3>
+							<ul>
+								<?php foreach ( htmxa_get_income_totals_by_category() as $category ) : ?>
+									<li>
+										<span class="text"><?php echo esc_html( $category->name ); ?></span>
+										<span><?php echo esc_html( htmxa_format_currency( $category->total_amount ) ); ?></span>
+									</li>
+								<?php endforeach; ?>
+							</ul>
+						</div>
+					</section>
+
+					<section class="summary-card">
+						<div class="card-header">
+							<div>
+								<p class="eyebrow">Yearly Snapshot</p>
 								<h2>2026 expense summary</h2>
 							</div>
 						</div>

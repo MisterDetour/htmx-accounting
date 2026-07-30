@@ -137,6 +137,50 @@ class Htmxa_Transaction_Repository {
 		);
 	}
 
+	public function get_income_totals_by_entity( $requested_year = false ) {
+		$current_year = (int) current_time( 'Y' );
+		$year = ( $requested_year >= 2000 && $requested_year <= ( $current_year + 1 ) ) ? (int) $requested_year : $current_year;
+		$year_start = sprintf( '%04d-01-01 00:00:00', $year );
+		$next_year_start = sprintf( '%04d-01-01 00:00:00', $year + 1 );
+
+		return $this->wpdb->get_results(
+			$this->wpdb->prepare(
+				"SELECT e.id, e.name, SUM(t.amount) AS total_amount
+				FROM {$this->transactions_table} t
+				INNER JOIN {$this->entities_table} e ON t.entity_id = e.id
+				WHERE t.type = %d AND t.`date` >= %s AND t.`date` < %s
+				GROUP BY e.id, e.name
+				HAVING total_amount > 0
+				ORDER BY total_amount DESC, e.name ASC",
+				1,
+				$year_start,
+				$next_year_start
+			)
+		);
+	}
+
+	public function get_income_totals_by_category( $requested_year = false ) {
+		$current_year = (int) current_time( 'Y' );
+		$year = ( $requested_year >= 2000 && $requested_year <= ( $current_year + 1 ) ) ? (int) $requested_year : $current_year;
+		$year_start = sprintf( '%04d-01-01 00:00:00', $year );
+		$next_year_start = sprintf( '%04d-01-01 00:00:00', $year + 1 );
+
+		return $this->wpdb->get_results(
+			$this->wpdb->prepare(
+				"SELECT c.id, c.name, SUM(t.amount) AS total_amount
+				FROM {$this->transactions_table} t
+				INNER JOIN {$this->categories_table} c ON t.category_id = c.id
+				WHERE t.type = %d AND t.`date` >= %s AND t.`date` < %s
+				GROUP BY c.id, c.name
+				HAVING total_amount > 0
+				ORDER BY total_amount DESC, c.name ASC",
+				1,
+				$year_start,
+				$next_year_start
+			)
+		);
+	}
+
 	public function get_transaction_by_id( $transaction_id ) {
 		if ( $transaction_id < 1 ) {
 			return null;

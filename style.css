@@ -447,6 +447,7 @@ body {
 
 .year-filter select {
 	padding: 8px 2.4rem 8px 10px;
+	background-position: right 15px center;
 }
 
 .form-actions {

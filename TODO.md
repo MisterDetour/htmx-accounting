@@ -1,8 +1,8 @@
 # To Dos
 
-- Add sidebar back
 - Format money when typing in amount field
-- Ability to add new entity & category
+- Sidebar form close button doesn't work
+- Ability to add new entity & category in form or admin page
 - New transaction should be added without page load
 - Only show entities for current transaction type in new form
 - Add transactionCount back

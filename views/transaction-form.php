@@ -1,3 +1,5 @@
+<script src="<?php echo get_stylesheet_directory_uri(); ?>/assets/js/form.js" defer></script>
+
 <?php
 // Transaction form partial.
 
@@ -13,7 +15,7 @@ $category_id_value = $is_edit ? (int) $transaction->category_id : 0;
 $amount_value = $is_edit ? number_format( ((int) $transaction->amount) / 100, 2, '.', '' ) : '';
 $description_value = $is_edit ? (string) $transaction->description : '';
 ?>
-<form class="form form-card" hx-post="/wp-json/htmxa/v1/transaction/" hx-target="#transaction-form" hx-swap="innerHTML" hx-include="#year-filter">
+<form class="form form-card transaction-form" hx-post="/wp-json/htmxa/v1/transaction/" hx-target="#transaction-form" hx-swap="innerHTML" hx-include="#year-filter">
 	<div class="card-header">
 		<div>
 			<p class="eyebrow"><?php echo esc_html( $form_eyebrow ); ?></p>
@@ -57,7 +59,10 @@ $description_value = $is_edit ? (string) $transaction->description : '';
 		</label>
 	</p>
 	<p>
-		<label>Amount (USD)<br><input type="number" name="amount" value="<?php echo esc_attr( $amount_value ); ?>" step="0.01" min="0" required></label>
+		<label>Amount<br>
+			<input type="text" inputmode="decimal" name="amount_display" value="<?php echo esc_attr( $amount_value ); ?>" autocomplete="off" required>
+			<input type="hidden" name="amount" value="<?php echo esc_attr( $amount_value ); ?>">
+		</label>
 	</p>
 	<p>
 		<label>Description<br><input type="text" name="description" value="<?php echo esc_attr( $description_value ); ?>"></label>

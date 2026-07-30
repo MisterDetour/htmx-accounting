@@ -1,6 +1,5 @@
 # To Dos
 
-- Format money when typing in amount field
 - Sidebar form close button doesn't work
 - Ability to add new entity & category in form or admin page
 - New transaction should be added without page load

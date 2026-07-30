@@ -31,26 +31,10 @@
 			$transaction_years = htmxa_get_transaction_years();
 			$current_year = (int) current_time( 'Y' );
 			$selected_year = in_array( $current_year, $transaction_years, true ) ? $current_year : (int) $transaction_years[0];
-			$totals = htmxa_get_totals( $selected_year );
 			?>
 
-			<section class="metrics">
-				<article class="metric-card metric-income">
-					<p>Income</p>
-					<strong><?php echo esc_html( htmxa_format_currency( $totals[ 'income' ] ) ); ?></strong>
-				</article>
-				<article class="metric-card metric-expense">
-					<p>Expenses</p>
-					<strong><?php echo esc_html( htmxa_format_currency( $totals[ 'expense' ] ) ); ?></strong>
-				</article>
-				<article class="metric-card metric-profit">
-					<p>Profit</p>
-					<strong><?php echo esc_html( htmxa_format_currency( $totals[ 'profit' ] ) ); ?></strong>
-				</article>
-				<article class="metric-card metric-tax">
-					<p>Taxes</p>
-					<strong><?php echo esc_html( htmxa_format_currency( $totals[ 'tax' ] ) ); ?></strong>
-				</article>
+			<section class="metrics" id="metrics" hx-get="/wp-json/htmxa/v1/metrics/" hx-trigger="change from:#year-filter, refresh-transactions from:body" hx-include="#year-filter" hx-target="this" hx-swap="innerHTML">
+				<?php echo htmxa_get_metrics( $selected_year ); ?>
 			</section>
 
 			<section class="content-grid">

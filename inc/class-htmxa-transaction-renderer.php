@@ -41,6 +41,15 @@ class Htmxa_Transaction_Renderer {
 		);
 	}
 
+	public function render_metrics( $totals ) {
+		return $this->render_view(
+			'metrics.php',
+			array(
+				'totals' => $totals,
+			)
+		);
+	}
+
 	private function render_view( $template_name, $variables ) {
 		$template_path = $this->views_path . '/' . $template_name;
 

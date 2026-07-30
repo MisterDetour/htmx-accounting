@@ -1,7 +1,6 @@
 # To Dos
 
-- Update sidebar summaries when year changes
-- Update totals row when year changes
+- Limit description text length
 - Ability to add new entity & category in form or admin page
 - New transaction should be added without page load
 - Only show entities for current transaction type in new form
@@ -17,3 +16,4 @@
 - Host google fonts locally
 - Make responsive
 - Review all html & css
+- Deploy to host

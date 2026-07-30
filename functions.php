@@ -18,6 +18,21 @@ function basic_load_scripts() {
 add_action( 'wp_enqueue_scripts', 'basic_load_scripts' );
 
 /**
+ * Require authentication before rendering the homepage/index view.
+ */
+function htmxa_require_login_for_index_page() {
+	if ( is_user_logged_in() || is_admin() ) {
+		return;
+	}
+
+	if ( is_front_page() || is_home() ) {
+		auth_redirect();
+	}
+}
+
+add_action( 'template_redirect', 'htmxa_require_login_for_index_page', 1 );
+
+/**
  * Instantiate classes and return the transaction routes instance
  */
 function htmxa_transaction_routes() {

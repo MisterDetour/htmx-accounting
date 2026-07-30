@@ -13,38 +13,50 @@ class Htmxa_Transaction_Routes {
 		register_rest_route( 'htmxa/v1', '/transactions/', array(
 			'methods'             => 'GET',
 			'callback'            => array( $this, 'transactions_callback' ),
-			'permission_callback' => '__return_true',
+			'permission_callback' => array( $this, 'authentication_callback' ),
 		) );
 
 		register_rest_route( 'htmxa/v1', '/summaries/', array(
 			'methods'             => 'GET',
 			'callback'            => array( $this, 'summaries_callback' ),
-			'permission_callback' => '__return_true',
+			'permission_callback' => array( $this, 'authentication_callback' ),
 		) );
 
 		register_rest_route( 'htmxa/v1', '/metrics/', array(
 			'methods'             => 'GET',
 			'callback'            => array( $this, 'metrics_callback' ),
-			'permission_callback' => '__return_true',
+			'permission_callback' => array( $this, 'authentication_callback' ),
 		) );
 
 		register_rest_route( 'htmxa/v1', '/transaction/', array(
 			'methods'             => 'POST',
 			'callback'            => array( $this, 'create_transaction_callback' ),
-			'permission_callback' => '__return_true',
+			'permission_callback' => array( $this, 'authentication_callback' ),
 		) );
 
 		register_rest_route( 'htmxa/v1', '/transaction/form/', array(
 			'methods'             => 'GET',
 			'callback'            => array( $this, 'transaction_form_callback' ),
-			'permission_callback' => '__return_true',
+			'permission_callback' => array( $this, 'authentication_callback' ),
 		) );
 
 		register_rest_route( 'htmxa/v1', '/transaction/(?P<id>\d+)/', array(
 			'methods'             => 'DELETE',
 			'callback'            => array( $this, 'delete_transaction_callback' ),
-			'permission_callback' => '__return_true',
+			'permission_callback' => array( $this, 'authentication_callback' ),
 		) );
+	}
+
+	public function authentication_callback() {
+		if ( is_user_logged_in() ) {
+			return true;
+		}
+
+		return new WP_Error(
+			'rest_forbidden',
+			__( 'You must be logged in to access this resource.' ),
+			array( 'status' => rest_authorization_required_code() )
+		);
 	}
 
 	public function serve_html_response( $served, $result, $request, $server ) {
@@ -55,8 +67,14 @@ class Htmxa_Transaction_Routes {
 		}
 
 		$response = rest_ensure_response( $result );
+		$data = $response->get_data();
+
+		if ( ! is_string( $data ) ) {
+			return $served;
+		}
+
 		header( 'Content-Type: text/html; charset=' . get_option( 'blog_charset' ) );
-		echo $response->get_data();
+		echo $data;
 
 		return true;
 	}

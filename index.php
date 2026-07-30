@@ -29,7 +29,8 @@
 
 			<?php
 			$transaction_years = htmxa_get_transaction_years();
-			$selected_year = (int) current_time( 'Y' );
+			$current_year = (int) current_time( 'Y' );
+			$selected_year = in_array( $current_year, $transaction_years, true ) ? $current_year : (int) $transaction_years[0];
 			$totals = htmxa_get_totals( $selected_year );
 			?>
 
@@ -111,71 +112,9 @@
 						<div id="transaction-form-sidebar"></div>
 					</section>
 
-					<section class="summary-card">
-						<div class="card-header">
-							<div>
-								<p class="eyebrow">Yearly Snapshot</p>
-								<h2><?php echo esc_html( $selected_year ); ?> income summary</h2>
-							</div>
-						</div>
-
-						<div class="list-block">
-							<h3>Entities</h3>
-							<ul>
-								<?php foreach ( htmxa_get_income_totals_by_entity( $selected_year ) as $entity ) : ?>
-									<li>
-										<span class="text"><?php echo esc_html( $entity->name ); ?></span>
-										<span><?php echo esc_html( htmxa_format_currency( $entity->total_amount ) ); ?></span>
-									</li>
-								<?php endforeach; ?>
-							</ul>
-						</div>
-
-						<div class="list-block">
-							<h3>Categories</h3>
-							<ul>
-								<?php foreach ( htmxa_get_income_totals_by_category( $selected_year ) as $category ) : ?>
-									<li>
-										<span class="text"><?php echo esc_html( $category->name ); ?></span>
-										<span><?php echo esc_html( htmxa_format_currency( $category->total_amount ) ); ?></span>
-									</li>
-								<?php endforeach; ?>
-							</ul>
-						</div>
-					</section>
-
-					<section class="summary-card">
-						<div class="card-header">
-							<div>
-								<p class="eyebrow">Yearly Snapshot</p>
-								<h2><?php echo esc_html( $selected_year ); ?> expense summary</h2>
-							</div>
-						</div>
-
-						<div class="list-block">
-							<h3>Entities</h3>
-							<ul>
-								<?php foreach ( htmxa_get_expense_totals_by_entity( $selected_year ) as $entity ) : ?>
-									<li>
-										<span class="text"><?php echo esc_html( $entity->name ); ?></span>
-										<span><?php echo esc_html( htmxa_format_currency( $entity->total_amount ) ); ?></span>
-									</li>
-								<?php endforeach; ?>
-							</ul>
-						</div>
-
-						<div class="list-block">
-							<h3>Categories</h3>
-							<ul>
-								<?php foreach ( htmxa_get_expense_totals_by_category( $selected_year ) as $category ) : ?>
-									<li>
-										<span class="text"><?php echo esc_html( $category->name ); ?></span>
-										<span><?php echo esc_html( htmxa_format_currency( $category->total_amount ) ); ?></span>
-									</li>
-								<?php endforeach; ?>
-							</ul>
-						</div>
-					</section>
+					<div id="sidebar-summaries" hx-get="/wp-json/htmxa/v1/summaries/" hx-trigger="change from:#year-filter, refresh-transactions from:body" hx-include="#year-filter" hx-target="this" hx-swap="innerHTML">
+						<?php echo htmxa_get_sidebar_summaries( $selected_year ); ?>
+					</div>
 				</aside>
 			</section>
 		</section>

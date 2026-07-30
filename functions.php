@@ -55,6 +55,13 @@ function htmxa_get_transactions( $requested_year = false ) {
 }
 
 /**
+ * Get sidebar summaries
+ */
+function htmxa_get_sidebar_summaries( $requested_year = false ) {
+	return htmxa_transaction_routes()->render_summaries_html( $requested_year );
+}
+
+/**
  * Get transaction totals
  */
 function htmxa_get_totals( $requested_year = false ) {

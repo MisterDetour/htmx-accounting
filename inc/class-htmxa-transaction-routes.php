@@ -16,6 +16,12 @@ class Htmxa_Transaction_Routes {
 			'permission_callback' => '__return_true',
 		) );
 
+		register_rest_route( 'htmxa/v1', '/summaries/', array(
+			'methods'             => 'GET',
+			'callback'            => array( $this, 'summaries_callback' ),
+			'permission_callback' => '__return_true',
+		) );
+
 		register_rest_route( 'htmxa/v1', '/transaction/', array(
 			'methods'             => 'POST',
 			'callback'            => array( $this, 'create_transaction_callback' ),
@@ -38,7 +44,7 @@ class Htmxa_Transaction_Routes {
 	public function serve_html_response( $served, $result, $request, $server ) {
 		$route = untrailingslashit( $request->get_route() );
 
-		if ( 0 !== strpos( $route, '/htmxa/v1/transaction' ) && 0 !== strpos( $route, '/htmxa/v1/transactions' ) ) {
+		if ( 0 !== strpos( $route, '/htmxa/v1/transaction' ) && 0 !== strpos( $route, '/htmxa/v1/transactions' ) && 0 !== strpos( $route, '/htmxa/v1/summaries' ) ) {
 			return $served;
 		}
 
@@ -53,6 +59,12 @@ class Htmxa_Transaction_Routes {
 		$requested_year = absint( $request->get_param( 'year' ) );
 
 		return new WP_REST_Response( $this->render_transactions_html( $requested_year ), 200 );
+	}
+
+	public function summaries_callback( WP_REST_Request $request ) {
+		$requested_year = absint( $request->get_param( 'year' ) );
+
+		return new WP_REST_Response( $this->render_summaries_html( $requested_year ), 200 );
 	}
 
 	public function transaction_form_callback() {
@@ -140,6 +152,19 @@ class Htmxa_Transaction_Routes {
 		$transaction_data = $this->repository->get_transactions_by_year( $requested_year );
 
 		return $this->renderer->render_transactions_rows( $transaction_data['results'], $transaction_data['year'] );
+	}
+
+	public function render_summaries_html( $requested_year = false ) {
+		$transaction_data = $this->repository->get_transactions_by_year( $requested_year );
+		$year = $transaction_data['year'];
+
+		return $this->renderer->render_sidebar_summaries(
+			$year,
+			$this->repository->get_income_totals_by_entity( $year ),
+			$this->repository->get_income_totals_by_category( $year ),
+			$this->repository->get_expense_totals_by_entity( $year ),
+			$this->repository->get_expense_totals_by_category( $year )
+		);
 	}
 
 	private function build_transaction_payload( WP_REST_Request $request ) {

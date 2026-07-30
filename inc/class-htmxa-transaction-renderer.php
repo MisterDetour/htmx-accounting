@@ -28,6 +28,19 @@ class Htmxa_Transaction_Renderer {
 		);
 	}
 
+	public function render_sidebar_summaries( $selected_year, $income_entities, $income_categories, $expense_entities, $expense_categories ) {
+		return $this->render_view(
+			'sidebar-summaries.php',
+			array(
+				'selected_year'     => $selected_year,
+				'income_entities'   => $income_entities,
+				'income_categories' => $income_categories,
+				'expense_entities'  => $expense_entities,
+				'expense_categories'=> $expense_categories,
+			)
+		);
+	}
+
 	private function render_view( $template_name, $variables ) {
 		$template_path = $this->views_path . '/' . $template_name;
 

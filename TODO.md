@@ -1,6 +1,5 @@
 # To Dos
 
-- Trigger date field by clicking anywhere inside
 - New transaction should be added without page load
 - Add some filtering capability
 - Limit description text length

@@ -432,6 +432,10 @@ body {
 		background-color 140ms ease;
 }
 
+.form-card.form input[type="date"] {
+	cursor: pointer;
+}
+
 .form-card.form input:focus,
 .form-card.form select:focus {
 	outline: none;

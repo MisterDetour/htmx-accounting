@@ -1,7 +1,16 @@
 const form = document.querySelector( '.transaction-form' );
 
+const dateInput = form?.querySelector( 'input[name="date"]' );
 const displayInput = form.querySelector( 'input[name="amount_display"]' );
 const hiddenInput = form.querySelector( 'input[name="amount"]' );
+
+if ( dateInput ) {
+	dateInput.addEventListener( 'click', function () {
+		if ( typeof this.showPicker === 'function' ) {
+			this.showPicker();
+		}
+	} );
+}
 
 // Synchronize the hidden input value with the display input value and format it correctly
 const syncHiddenValue = ( rawValue ) => {

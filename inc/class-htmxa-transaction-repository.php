@@ -26,7 +26,7 @@ class Htmxa_Transaction_Repository {
 				LEFT JOIN {$this->entities_table} e ON t.entity_id = e.id
 				LEFT JOIN {$this->categories_table} c ON t.category_id = c.id
 				WHERE t.`date` >= %s AND t.`date` < %s 
-				ORDER BY t.`date` DESC
+				ORDER BY t.`date` DESC, t.id DESC
 				LIMIT %d",
 				$year_start,
 				$next_year_start,

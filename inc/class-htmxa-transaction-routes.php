@@ -146,7 +146,7 @@ class Htmxa_Transaction_Routes {
 			}
 
 			$response = new WP_REST_Response( '<p>Transaction updated.</p>', 200 );
-			$response->header( 'HX-Trigger', 'refresh-transactions' );
+			$response->header( 'HX-Trigger', '{"refresh-transactions":{"target":"body"}}' );
 
 			return $response;
 		}
@@ -158,7 +158,7 @@ class Htmxa_Transaction_Routes {
 		}
 
 		$response = new WP_REST_Response( '<p>Transaction saved.</p>', 201 );
-		$response->header( 'HX-Trigger', 'refresh-transactions' );
+		$response->header( 'HX-Trigger', '{"refresh-transactions":{"target":"body"}}' );
 
 		return $response;
 	}
@@ -181,7 +181,7 @@ class Htmxa_Transaction_Routes {
 		}
 
 		$response = new WP_REST_Response( '', 200 );
-		$response->header( 'HX-Trigger', 'refresh-transactions' );
+		$response->header( 'HX-Trigger', '{"refresh-transactions":{"target":"body"}}' );
 
 		return $response;
 	}

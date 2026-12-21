@@ -50,7 +50,7 @@
 							<!-- <span class="transaction-count"><?php echo $wpdb->num_rows; ?> transactions</span> -->
 							<label class="year-filter" for="year-filter">
 								<span>Year</span>
-								<select id="year-filter" name="year" hx-get="/wp-json/htmxa/v1/transactions/" hx-trigger="change, refresh-transactions from:body" hx-target="#transactions" hx-swap="innerHTML">
+								<select id="year-filter" name="year" hx-get="/wp-json/htmxa/v1/transactions/" hx-trigger="change" hx-target="#transactions" hx-swap="innerHTML">
 									<?php foreach ( $transaction_years as $year_option ) : ?>
 										<option value="<?php echo esc_attr( $year_option ); ?>" <?php selected( $selected_year, (int) $year_option ); ?>><?php echo esc_html( $year_option ); ?></option>
 									<?php endforeach; ?>
@@ -72,7 +72,7 @@
 									<th>Actions</th>
 								</tr>
 							</thead>
-							<tbody id="transactions">
+							<tbody id="transactions" hx-get="/wp-json/htmxa/v1/transactions/" hx-trigger="refresh-transactions from:body" hx-include="#year-filter" hx-target="this" hx-swap="innerHTML">
 								<?php echo htmxa_get_transactions( $selected_year ); ?>
 							</tbody>
 						</table>
